@@ -49,9 +49,9 @@ factor-discovery loops as tests of return predictability~\cite{liu2026agents,yuk
 LLM-driven alpha mining reports out-of-sample factor
 metrics~\cite{tang2025alphaagent,han2026quantaalpha,liu2026cogalpha}.
 
-Our setting differs in two ways that matter for practitioners running program evolution. The search
+Our setting differs in two ways. The search
 is an evolutionary lineage, about a hundred generations of code mutations, each built on earlier ones,
-rather than a set of independent candidates. And the out-of-sample data are genuinely later: the runs
+rather than a set of independent candidates. And the out-of-sample data are strictly later: the runs
 were made in November 2025, kept with every generation's code and metrics, and re-scored on market data
 that did not exist when they ran. This gives an out-of-sample value for every point of the search at
 no new search cost, and answers a narrow question: did the generations the search ranked higher do
@@ -250,7 +250,7 @@ the story.
 
 \paragraph{Relation to final-candidate audits.} Gen\c{c}ay~\cite{gencay2026honest} reports out-of-sample
 failure for independent LLM-proposed candidates on equities and ETFs, with deflation by trial count.
-Our two runs are consistent with it for an evolutionary lineage, on genuinely later data, in leveraged
+Our two runs are consistent with it for an evolutionary lineage, on data collected after the runs, in leveraged
 crypto futures; the per-generation record lets one ask which generations the fitness should have
 preferred. We did not apply deflated Sharpe or related
 corrections~\cite{bailey2014dsr,bailey2016pbo}.
