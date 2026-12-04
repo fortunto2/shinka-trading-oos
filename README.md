@@ -16,7 +16,7 @@ at search time.
 | Spearman(IS return, compounded OOS return) | −0.03 | −0.28 |
 | Known-answer control (median rel. error of IS fitness) | 0.52% | 0.83% |
 
-Paper: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`). Lab notes with every run and dead end:
+Paper: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`), also archived as a preprint: [doi:10.5281/zenodo.24822021](https://doi.org/10.5281/zenodo.24822021). Lab notes with every run and dead end:
 [`JOURNAL.md`](JOURNAL.md).
 
 ## Contents
