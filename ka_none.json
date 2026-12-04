@@ -1,0 +1,31 @@
+{
+ "window": [
+  "2025-08-04 00:00:00+00:00",
+  "2025-11-02 01:00:00+00:00",
+  2162
+ ],
+ "end": "2025-11-02T01:00:00",
+ "gens": {
+  "gen_0": {
+   "portfolio_sharpe": 1.7419924481572409,
+   "portfolio_annual_return_pct": 66.30698997505968,
+   "portfolio_max_dd_pct": -10.734444586678908,
+   "portfolio_total_return_pct": 13.376101427781425,
+   "trades": 3332
+  },
+  "gen_45": {
+   "portfolio_sharpe": 2.6791455503973607,
+   "portfolio_annual_return_pct": 78.92368526564033,
+   "portfolio_max_dd_pct": -9.466601130095388,
+   "portfolio_total_return_pct": 15.440804479280473,
+   "trades": 3357
+  },
+  "gen_91": {
+   "portfolio_sharpe": 2.306229206772806,
+   "portfolio_annual_return_pct": 55.28889615478112,
+   "portfolio_max_dd_pct": -8.135560944595168,
+   "portfolio_total_return_pct": 11.474144905753377,
+   "trades": 3355
+  }
+ }
+}

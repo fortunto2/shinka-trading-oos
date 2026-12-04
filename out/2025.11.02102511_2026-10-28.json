@@ -1,0 +1,814 @@
+{
+ "window": [
+  "2026-07-30 00:00:00+00:00",
+  "2026-10-28 01:00:00+00:00",
+  2162
+ ],
+ "end": "2026-10-28T01:00:00",
+ "gens": {
+  "gen_0": {
+   "portfolio_sharpe": -1.1502337850964492,
+   "portfolio_annual_return_pct": -28.929864883402157,
+   "portfolio_max_dd_pct": -21.358075835554235,
+   "portfolio_total_return_pct": -8.082999302142095,
+   "fees": 404.5599859491848,
+   "fitness": -100.0,
+   "trades": 3255
+  },
+  "gen_1": {
+   "portfolio_sharpe": -1.534367468802963,
+   "portfolio_annual_return_pct": -26.431113878369526,
+   "portfolio_max_dd_pct": -12.426129543999478,
+   "portfolio_total_return_pct": -7.295751685571708,
+   "fees": 395.9596306510282,
+   "fitness": -100.0,
+   "trades": 3509
+  },
+  "gen_2": {
+   "portfolio_sharpe": -1.5765839632968024,
+   "portfolio_annual_return_pct": -35.27360606540045,
+   "portfolio_max_dd_pct": -20.534636975202375,
+   "portfolio_total_return_pct": -10.179761814901996,
+   "fees": 599.0537399243482,
+   "fitness": -100.0,
+   "trades": 3354
+  },
+  "gen_3": {
+   "portfolio_sharpe": -2.2002256369301603,
+   "portfolio_annual_return_pct": -49.018321420027,
+   "portfolio_max_dd_pct": -26.179764880352685,
+   "portfolio_total_return_pct": -15.31846171245584,
+   "fees": 585.3266895534646,
+   "fitness": -100.0,
+   "trades": 3443
+  },
+  "gen_4": {
+   "portfolio_sharpe": -1.5606051131684844,
+   "portfolio_annual_return_pct": -31.377956685453732,
+   "portfolio_max_dd_pct": -14.770333592882668,
+   "portfolio_total_return_pct": -8.87477149817654,
+   "fees": 461.96685136443807,
+   "fitness": -100.0,
+   "trades": 3419
+  },
+  "gen_5": {
+   "portfolio_sharpe": -2.310460106729786,
+   "portfolio_annual_return_pct": -45.84877777041591,
+   "portfolio_max_dd_pct": -26.11799679681296,
+   "portfolio_total_return_pct": -14.04848297628511,
+   "fees": 321.28519595104876,
+   "fitness": -100.0,
+   "trades": 3185
+  },
+  "gen_6": {
+   "portfolio_sharpe": -1.5606051131684844,
+   "portfolio_annual_return_pct": -31.377956685453732,
+   "portfolio_max_dd_pct": -14.770333592882668,
+   "portfolio_total_return_pct": -8.87477149817654,
+   "fees": 461.96685136443807,
+   "fitness": -100.0,
+   "trades": 3419
+  },
+  "gen_7": {
+   "error": "AttributeError: 'numpy.ndarray' object has no attribute 'fillna'"
+  },
+  "gen_8": {
+   "portfolio_sharpe": 0.0,
+   "portfolio_annual_return_pct": 0.0,
+   "portfolio_max_dd_pct": 0.0,
+   "portfolio_total_return_pct": 0.0,
+   "fees": 0,
+   "fitness": -100.0,
+   "trades": 0
+  },
+  "gen_9": {
+   "portfolio_sharpe": -2.5622879316551646,
+   "portfolio_annual_return_pct": -38.0818866486813,
+   "portfolio_max_dd_pct": -18.398540851274557,
+   "portfolio_total_return_pct": -11.157688080125354,
+   "fees": 225.97541554466824,
+   "fitness": -100.0,
+   "trades": 3154
+  },
+  "gen_10": {
+   "portfolio_sharpe": -2.082093998006329,
+   "portfolio_annual_return_pct": -34.766823404167525,
+   "portfolio_max_dd_pct": -18.98644022509751,
+   "portfolio_total_return_pct": -10.006704681168245,
+   "fees": 421.180553829471,
+   "fitness": -100.0,
+   "trades": 2827
+  },
+  "gen_11": {
+   "portfolio_sharpe": -1.514542955758211,
+   "portfolio_annual_return_pct": -24.113718585411124,
+   "portfolio_max_dd_pct": -10.31237147680493,
+   "portfolio_total_return_pct": -6.583442770359259,
+   "fees": 540.8011495294277,
+   "fitness": -100.0,
+   "trades": 587
+  },
+  "gen_12": {
+   "portfolio_sharpe": -2.7235111586168284,
+   "portfolio_annual_return_pct": -39.170455305951066,
+   "portfolio_max_dd_pct": -14.880488287555202,
+   "portfolio_total_return_pct": -11.545753720306342,
+   "fees": 667.1194645311596,
+   "fitness": -100.0,
+   "trades": 3189
+  },
+  "gen_13": {
+   "portfolio_sharpe": -1.764167851069526,
+   "portfolio_annual_return_pct": -37.1176864211426,
+   "portfolio_max_dd_pct": -21.884807736649332,
+   "portfolio_total_return_pct": -10.818227289549364,
+   "fees": 460.38113524463245,
+   "fitness": -100.0,
+   "trades": 3176
+  },
+  "gen_14": {
+   "error": "ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all()."
+  },
+  "gen_15": {
+   "portfolio_sharpe": -2.8018384234936216,
+   "portfolio_annual_return_pct": -45.21653729675161,
+   "portfolio_max_dd_pct": -16.594481859029727,
+   "portfolio_total_return_pct": -13.801891331024624,
+   "fees": 661.0096476305018,
+   "fitness": -100.0,
+   "trades": 3090
+  },
+  "gen_16": {
+   "error": "NameError: name 'ema_fast' is not defined"
+  },
+  "gen_17": {
+   "portfolio_sharpe": -1.525131054546877,
+   "portfolio_annual_return_pct": -39.51717088626631,
+   "portfolio_max_dd_pct": -27.842854980038474,
+   "portfolio_total_return_pct": -11.670452843459872,
+   "fees": 555.9401480529573,
+   "fitness": -100.0,
+   "trades": 2291
+  },
+  "gen_18": {
+   "portfolio_sharpe": -1.7336657411577905,
+   "portfolio_annual_return_pct": -26.666866338143457,
+   "portfolio_max_dd_pct": -11.242064624090965,
+   "portfolio_total_return_pct": -7.369158782894399,
+   "fees": 341.9670699922728,
+   "fitness": -100.0,
+   "trades": 3379
+  },
+  "gen_19": {
+   "error": "NameError: name 'ema_diff' is not defined"
+  },
+  "gen_20": {
+   "portfolio_sharpe": -1.105331942141581,
+   "portfolio_annual_return_pct": -24.028289142689353,
+   "portfolio_max_dd_pct": -12.591822868427489,
+   "portfolio_total_return_pct": -6.557498844048344,
+   "fees": 398.09387521055555,
+   "fitness": -100.0,
+   "trades": 3335
+  },
+  "gen_21": {
+   "error": "AttributeError: module 'vectorbt' has no attribute 'ADX'"
+  },
+  "gen_22": {
+   "portfolio_sharpe": -1.922680562247618,
+   "portfolio_annual_return_pct": -29.857531809241667,
+   "portfolio_max_dd_pct": -13.143569294346733,
+   "portfolio_total_return_pct": -8.380575597116643,
+   "fees": 634.5128207274496,
+   "fitness": -100.0,
+   "trades": 3567
+  },
+  "gen_23": {
+   "portfolio_sharpe": -3.567564011200461,
+   "portfolio_annual_return_pct": -47.03882949240587,
+   "portfolio_max_dd_pct": -19.56770858470834,
+   "portfolio_total_return_pct": -14.518581344665261,
+   "fees": 283.0446724725401,
+   "fitness": -100.0,
+   "trades": 3040
+  },
+  "gen_24": {
+   "portfolio_sharpe": -1.8435886594527318,
+   "portfolio_annual_return_pct": -36.4241649257911,
+   "portfolio_max_dd_pct": -19.579237356837794,
+   "portfolio_total_return_pct": -10.576479169404163,
+   "fees": 407.86242791900884,
+   "fitness": -100.0,
+   "trades": 3184
+  },
+  "gen_25": {
+   "portfolio_sharpe": -0.26045747220824184,
+   "portfolio_annual_return_pct": -2.3547146416293296,
+   "portfolio_max_dd_pct": -4.365698290576321,
+   "portfolio_total_return_pct": -0.5863778113623034,
+   "fees": 14.028070380069789,
+   "fitness": -100.0,
+   "trades": 3187
+  },
+  "gen_26": {
+   "portfolio_sharpe": -1.5606051131684844,
+   "portfolio_annual_return_pct": -31.377956685453732,
+   "portfolio_max_dd_pct": -14.770333592882668,
+   "portfolio_total_return_pct": -8.87477149817654,
+   "fees": 461.96685136443807,
+   "fitness": -100.0,
+   "trades": 3419
+  },
+  "gen_27": {
+   "portfolio_sharpe": -1.7882852799582343,
+   "portfolio_annual_return_pct": -36.393849766263465,
+   "portfolio_max_dd_pct": -18.37064112346823,
+   "portfolio_total_return_pct": -10.565957293886122,
+   "fees": 478.59338825300745,
+   "fitness": -100.0,
+   "trades": 2753
+  },
+  "gen_28": {
+   "portfolio_sharpe": -2.6658152933145898,
+   "portfolio_annual_return_pct": -53.741182572657046,
+   "portfolio_max_dd_pct": -27.28781796470227,
+   "portfolio_total_return_pct": -17.326031314722158,
+   "fees": 377.8419009395335,
+   "fitness": -100.0,
+   "trades": 3528
+  },
+  "gen_29": {
+   "portfolio_sharpe": -1.5077481259628265,
+   "portfolio_annual_return_pct": -29.59057981838721,
+   "portfolio_max_dd_pct": -20.558754508429118,
+   "portfolio_total_return_pct": -8.294640665768787,
+   "fees": 176.1467016114746,
+   "fitness": -100.0,
+   "trades": 3327
+  },
+  "gen_30": {
+   "portfolio_sharpe": -2.6658152933145898,
+   "portfolio_annual_return_pct": -53.741182572657046,
+   "portfolio_max_dd_pct": -27.28781796470227,
+   "portfolio_total_return_pct": -17.326031314722158,
+   "fees": 377.8419009395335,
+   "fitness": -100.0,
+   "trades": 3528
+  },
+  "gen_31": {
+   "portfolio_sharpe": -1.5606051131684844,
+   "portfolio_annual_return_pct": -31.377956685453732,
+   "portfolio_max_dd_pct": -14.770333592882668,
+   "portfolio_total_return_pct": -8.87477149817654,
+   "fees": 461.96685136443807,
+   "fitness": -100.0,
+   "trades": 3419
+  },
+  "gen_32": {
+   "error": "AttributeError: 'numpy.ndarray' object has no attribute 'iloc'"
+  },
+  "gen_33": {
+   "portfolio_sharpe": -1.9425254997257013,
+   "portfolio_annual_return_pct": -39.0487865501621,
+   "portfolio_max_dd_pct": -20.225531036973,
+   "portfolio_total_return_pct": -11.502121441609562,
+   "fees": 442.30080174790896,
+   "fitness": -100.0,
+   "trades": 3052
+  },
+  "gen_34": {
+   "portfolio_sharpe": -1.1284125344585838,
+   "portfolio_annual_return_pct": -31.510272962635078,
+   "portfolio_max_dd_pct": -14.007459601841928,
+   "portfolio_total_return_pct": -8.918168072335625,
+   "fees": 852.9885953777223,
+   "fitness": -100.0,
+   "trades": 3224
+  },
+  "gen_35": {
+   "portfolio_sharpe": -2.0680822706495694,
+   "portfolio_annual_return_pct": -39.53321427251173,
+   "portfolio_max_dd_pct": -14.731552697621558,
+   "portfolio_total_return_pct": -11.676235999594335,
+   "fees": 579.2334642664905,
+   "fitness": -100.0,
+   "trades": 3534
+  },
+  "gen_36": {
+   "portfolio_sharpe": -3.114223250167709,
+   "portfolio_annual_return_pct": -61.70953688422327,
+   "portfolio_max_dd_pct": -29.679217680830682,
+   "portfolio_total_return_pct": -21.094869610316703,
+   "fees": 362.7093028373557,
+   "fitness": -100.0,
+   "trades": 2790
+  },
+  "gen_37": {
+   "portfolio_sharpe": -3.0716005569608082,
+   "portfolio_annual_return_pct": -68.23902301025721,
+   "portfolio_max_dd_pct": -32.75906999802215,
+   "portfolio_total_return_pct": -24.653066243824366,
+   "fees": 83.10805446214731,
+   "fitness": -100.0,
+   "trades": 3085
+  },
+  "gen_38": {
+   "portfolio_sharpe": -0.4348815008802844,
+   "portfolio_annual_return_pct": -12.114925748232942,
+   "portfolio_max_dd_pct": -14.805052322056921,
+   "portfolio_total_return_pct": -3.1369705550161644,
+   "fees": 214.43502084693142,
+   "fitness": -100.0,
+   "trades": 3378
+  },
+  "gen_39": {
+   "portfolio_sharpe": -1.8306355656694657,
+   "portfolio_annual_return_pct": -36.20985850974213,
+   "portfolio_max_dd_pct": -19.70028092951886,
+   "portfolio_total_return_pct": -10.502177963744618,
+   "fees": 410.12610213119814,
+   "fitness": -100.0,
+   "trades": 3185
+  },
+  "gen_40": {
+   "error": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+  },
+  "gen_41": {
+   "error": "NameError: name 'avg_price' is not defined"
+  },
+  "gen_42": {
+   "error": "SyntaxError: invalid syntax. Perhaps you forgot a comma? (main.py, line 43)"
+  },
+  "gen_43": {
+   "portfolio_sharpe": -2.727420544118324,
+   "portfolio_annual_return_pct": -56.934019078645235,
+   "portfolio_max_dd_pct": -30.28141284071398,
+   "portfolio_total_return_pct": -18.772512589237106,
+   "fees": 312.8355146591671,
+   "fitness": -100.0,
+   "trades": 2766
+  },
+  "gen_44": {
+   "portfolio_sharpe": -2.6538626531991483,
+   "portfolio_annual_return_pct": -31.034501260823454,
+   "portfolio_max_dd_pct": -14.513104362051163,
+   "portfolio_total_return_pct": -8.762419714610802,
+   "fees": 195.2510168920658,
+   "fitness": -100.0,
+   "trades": 3485
+  },
+  "gen_45": {
+   "portfolio_sharpe": -2.456616673151758,
+   "portfolio_annual_return_pct": -38.85042288041289,
+   "portfolio_max_dd_pct": -20.12111681484618,
+   "portfolio_total_return_pct": -11.43112564709858,
+   "fees": 117.29993156428552,
+   "fitness": -100.0,
+   "trades": 3333
+  },
+  "gen_46": {
+   "portfolio_sharpe": -2.6624015415910343,
+   "portfolio_annual_return_pct": -53.611509484454324,
+   "portfolio_max_dd_pct": -27.147010122757926,
+   "portfolio_total_return_pct": -17.26889427601384,
+   "fees": 388.0330572653203,
+   "fitness": -100.0,
+   "trades": 3544
+  },
+  "gen_47": {
+   "portfolio_sharpe": -2.0388603204504188,
+   "portfolio_annual_return_pct": -30.205775543414394,
+   "portfolio_max_dd_pct": -10.778494831327944,
+   "portfolio_total_return_pct": -8.493050344778187,
+   "fees": 96.31093513940684,
+   "fitness": -100.0,
+   "trades": 3321
+  },
+  "gen_48": {
+   "portfolio_sharpe": -2.5963264826216843,
+   "portfolio_annual_return_pct": -52.80872064097603,
+   "portfolio_max_dd_pct": -26.637395610232094,
+   "portfolio_total_return_pct": -16.91781897893716,
+   "fees": 325.38756096544495,
+   "fitness": -100.0,
+   "trades": 3403
+  },
+  "gen_49": {
+   "portfolio_sharpe": -1.5606051131684844,
+   "portfolio_annual_return_pct": -31.377956685453732,
+   "portfolio_max_dd_pct": -14.770333592882668,
+   "portfolio_total_return_pct": -8.87477149817654,
+   "fees": 461.96685136443807,
+   "fitness": -100.0,
+   "trades": 3419
+  },
+  "gen_50": {
+   "portfolio_sharpe": -1.701699524114451,
+   "portfolio_annual_return_pct": -35.54934390331287,
+   "portfolio_max_dd_pct": -15.73599888693115,
+   "portfolio_total_return_pct": -10.274350386921885,
+   "fees": 524.2747921173849,
+   "fitness": -100.0,
+   "trades": 3239
+  },
+  "gen_51": {
+   "error": "IntCastingNaNError: Cannot convert non-finite values (NA or inf) to integer"
+  },
+  "gen_52": {
+   "error": "NameError: name 'ema_bullish' is not defined"
+  },
+  "gen_53": {
+   "portfolio_sharpe": 1.010552326511319,
+   "portfolio_annual_return_pct": 20.40032587388556,
+   "portfolio_max_dd_pct": -9.926099477922453,
+   "portfolio_total_return_pct": 4.68855409827678,
+   "fees": 280.0010020419309,
+   "fitness": 2.0167640232047113,
+   "trades": 3279
+  },
+  "gen_54": {
+   "portfolio_sharpe": -2.7383628447515354,
+   "portfolio_annual_return_pct": -32.134156289670656,
+   "portfolio_max_dd_pct": -15.355463016740718,
+   "portfolio_total_return_pct": -9.123641909592987,
+   "fees": 196.8313019493601,
+   "fitness": -100.0,
+   "trades": 3311
+  },
+  "gen_55": {
+   "error": "NameError: name 'rsi_confirm' is not defined"
+  },
+  "gen_56": {
+   "portfolio_sharpe": -2.654783684680871,
+   "portfolio_annual_return_pct": -53.5433578913129,
+   "portfolio_max_dd_pct": -27.775878778988567,
+   "portfolio_total_return_pct": -17.238913281298665,
+   "fees": 353.55590700845266,
+   "fitness": -100.0,
+   "trades": 3419
+  },
+  "gen_57": {
+   "portfolio_sharpe": -2.9051543766925985,
+   "portfolio_annual_return_pct": -56.195444990253286,
+   "portfolio_max_dd_pct": -28.888215260151156,
+   "portfolio_total_return_pct": -18.43090440895916,
+   "fees": 344.0140751927579,
+   "fitness": -100.0,
+   "trades": 3246
+  },
+  "gen_58": {
+   "portfolio_sharpe": -2.660673723000937,
+   "portfolio_annual_return_pct": -45.1840038552205,
+   "portfolio_max_dd_pct": -21.86235518359958,
+   "portfolio_total_return_pct": -13.789260476203127,
+   "fees": 427.46370859780075,
+   "fitness": -100.0,
+   "trades": 3479
+  },
+  "gen_59": {
+   "portfolio_sharpe": -2.0944137907382268,
+   "portfolio_annual_return_pct": -39.771933252051475,
+   "portfolio_max_dd_pct": -13.879322807568522,
+   "portfolio_total_return_pct": -11.762423826937619,
+   "fees": 958.1746801156468,
+   "fitness": -100.0,
+   "trades": 3197
+  },
+  "gen_60": {
+   "error": "TypeError: cannot perform __floordiv__ with this index type: DatetimeArray"
+  },
+  "gen_61": {
+   "portfolio_sharpe": -3.02578282262641,
+   "portfolio_annual_return_pct": -55.48039385427541,
+   "portfolio_max_dd_pct": -27.58280767792266,
+   "portfolio_total_return_pct": -18.104284728503078,
+   "fees": 363.31001184397564,
+   "fitness": -100.0,
+   "trades": 3317
+  },
+  "gen_62": {
+   "error": "AttributeError: module 'vectorbt' has no attribute 'ADX'"
+  },
+  "gen_63": {
+   "error": "UnboundLocalError: cannot access local variable 'strong_bull' where it is not associated with a value"
+  },
+  "gen_64": {
+   "portfolio_sharpe": -1.5743217302849326,
+   "portfolio_annual_return_pct": -31.588622296017444,
+   "portfolio_max_dd_pct": -14.7644600171051,
+   "portfolio_total_return_pct": -8.943894553915962,
+   "fees": 463.30706388032445,
+   "fitness": -100.0,
+   "trades": 3421
+  },
+  "gen_65": {
+   "portfolio_sharpe": 0.5420751804503534,
+   "portfolio_annual_return_pct": 6.384565611155257,
+   "portfolio_max_dd_pct": -5.085397828716702,
+   "portfolio_total_return_pct": 1.539201250409039,
+   "fees": 256.9496882799906,
+   "fitness": 1.2314470809820646,
+   "trades": 3352
+  },
+  "gen_66": {
+   "portfolio_sharpe": -2.214818010906066,
+   "portfolio_annual_return_pct": -44.33640458597873,
+   "portfolio_max_dd_pct": -17.729049846557672,
+   "portfolio_total_return_pct": -13.46215893781487,
+   "fees": 599.8263875823195,
+   "fitness": -100.0,
+   "trades": 3317
+  },
+  "gen_67": {
+   "portfolio_sharpe": -0.1024048354313941,
+   "portfolio_annual_return_pct": -4.021624676161107,
+   "portfolio_max_dd_pct": -9.752688563474626,
+   "portfolio_total_return_pct": -1.0079476028450007,
+   "fees": 308.94179851246207,
+   "fitness": -100.0,
+   "trades": 3423
+  },
+  "gen_68": {
+   "portfolio_sharpe": -0.7463315417322738,
+   "portfolio_annual_return_pct": -11.427724001507311,
+   "portfolio_max_dd_pct": -10.991164550307106,
+   "portfolio_total_return_pct": -2.9505886185718344,
+   "fees": 111.57859288673666,
+   "fitness": -100.0,
+   "trades": 3349
+  },
+  "gen_69": {
+   "portfolio_sharpe": -3.612004309208456,
+   "portfolio_annual_return_pct": -54.95613585410184,
+   "portfolio_max_dd_pct": -25.26334680668071,
+   "portfolio_total_return_pct": -17.867316872252232,
+   "fees": 425.3846082801275,
+   "fitness": -100.0,
+   "trades": 2406
+  },
+  "gen_70": {
+   "portfolio_sharpe": -3.0147569924067246,
+   "portfolio_annual_return_pct": -31.75865082578877,
+   "portfolio_max_dd_pct": -13.66717840699126,
+   "portfolio_total_return_pct": -8.999800887824916,
+   "fees": 204.2872632418422,
+   "fitness": -100.0,
+   "trades": 3471
+  },
+  "gen_71": {
+   "portfolio_sharpe": -1.788771626318877,
+   "portfolio_annual_return_pct": -38.26588383696542,
+   "portfolio_max_dd_pct": -19.79382119185025,
+   "portfolio_total_return_pct": -11.222918699422307,
+   "fees": 367.46402113699213,
+   "fitness": -100.0,
+   "trades": 3463
+  },
+  "gen_72": {
+   "portfolio_sharpe": 0.5102819523225258,
+   "portfolio_annual_return_pct": 7.68154110076924,
+   "portfolio_max_dd_pct": -7.8060256793110625,
+   "portfolio_total_return_pct": 1.8433276183345055,
+   "fees": 127.77338926206804,
+   "fitness": 0.9654601380454471,
+   "trades": 3347
+  },
+  "gen_73": {
+   "portfolio_sharpe": -1.177590327196172,
+   "portfolio_annual_return_pct": -19.867021031736666,
+   "portfolio_max_dd_pct": -14.931810065476075,
+   "portfolio_total_return_pct": -5.319558473461717,
+   "fees": 129.1952800703279,
+   "fitness": -100.0,
+   "trades": 3333
+  },
+  "gen_74": {
+   "portfolio_sharpe": -3.667393594283809,
+   "portfolio_annual_return_pct": -65.2442724557666,
+   "portfolio_max_dd_pct": -29.515322029864134,
+   "portfolio_total_return_pct": -22.958694238631438,
+   "fees": 375.8860505571131,
+   "fitness": -100.0,
+   "trades": 2633
+  },
+  "gen_75": {
+   "portfolio_sharpe": -3.0147569924067246,
+   "portfolio_annual_return_pct": -31.75865082578877,
+   "portfolio_max_dd_pct": -13.66717840699126,
+   "portfolio_total_return_pct": -8.999800887824916,
+   "fees": 204.2872632418422,
+   "fitness": -100.0,
+   "trades": 3471
+  },
+  "gen_76": {
+   "portfolio_sharpe": -0.6841485009132516,
+   "portfolio_annual_return_pct": -10.424149325124766,
+   "portfolio_max_dd_pct": -7.022772131365376,
+   "portfolio_total_return_pct": -2.68034747187947,
+   "fees": 91.4868274127162,
+   "fitness": -100.0,
+   "trades": 3313
+  },
+  "gen_77": {
+   "portfolio_sharpe": -2.3232426178144223,
+   "portfolio_annual_return_pct": -43.75821956032062,
+   "portfolio_max_dd_pct": -23.308854103660927,
+   "portfolio_total_return_pct": -13.241174693484204,
+   "fees": 293.0708997788605,
+   "fitness": -100.0,
+   "trades": 3217
+  },
+  "gen_78": {
+   "portfolio_sharpe": -5.391541894214993,
+   "portfolio_annual_return_pct": -32.940576990770886,
+   "portfolio_max_dd_pct": -10.200619797596714,
+   "portfolio_total_return_pct": -9.391352512077763,
+   "fees": 610.5802637206352,
+   "fitness": -100.0,
+   "trades": 3460
+  },
+  "gen_79": {
+   "portfolio_sharpe": -1.9719062898320863,
+   "portfolio_annual_return_pct": -27.967998810948558,
+   "portfolio_max_dd_pct": -15.547141794930441,
+   "portfolio_total_return_pct": -7.777526102238613,
+   "fees": 133.31264141104717,
+   "fitness": -100.0,
+   "trades": 3355
+  },
+  "gen_80": {
+   "portfolio_sharpe": -2.2896533451331864,
+   "portfolio_annual_return_pct": -35.573718536664366,
+   "portfolio_max_dd_pct": -18.52100123194638,
+   "portfolio_total_return_pct": -10.282726466749763,
+   "fees": 208.16970737648072,
+   "fitness": -100.0,
+   "trades": 3210
+  },
+  "gen_81": {
+   "portfolio_sharpe": 0.42066523009640755,
+   "portfolio_annual_return_pct": 4.676110339569961,
+   "portfolio_max_dd_pct": -4.8110070803388965,
+   "portfolio_total_return_pct": 1.1342956900849939,
+   "fees": 255.86828650865104,
+   "fitness": 0.953338492780415,
+   "trades": 3332
+  },
+  "gen_82": {
+   "portfolio_sharpe": -0.3929336029153397,
+   "portfolio_annual_return_pct": -7.47591195264794,
+   "portfolio_max_dd_pct": -11.32687747220099,
+   "portfolio_total_return_pct": -1.8994223570673214,
+   "fees": 125.49889820534172,
+   "fitness": -100.0,
+   "trades": 3359
+  },
+  "gen_83": {
+   "error": "NameError: name 'hysteresis_band' is not defined"
+  },
+  "gen_84": {
+   "portfolio_sharpe": -1.6954003288787862,
+   "portfolio_annual_return_pct": -26.750185051695887,
+   "portfolio_max_dd_pct": -16.75763369118737,
+   "portfolio_total_return_pct": -7.3951445422728685,
+   "fees": 122.05694265878871,
+   "fitness": -100.0,
+   "trades": 3329
+  },
+  "gen_85": {
+   "portfolio_sharpe": -2.7341859983848007,
+   "portfolio_annual_return_pct": -47.24694088281317,
+   "portfolio_max_dd_pct": -23.283891282404763,
+   "portfolio_total_return_pct": -14.601605654081293,
+   "fees": 391.399226838665,
+   "fitness": -100.0,
+   "trades": 3299
+  },
+  "gen_86": {
+   "portfolio_sharpe": -3.236190919675505,
+   "portfolio_annual_return_pct": -32.99768483127388,
+   "portfolio_max_dd_pct": -13.35894268160159,
+   "portfolio_total_return_pct": -9.41040257817445,
+   "fees": 204.8668312920471,
+   "fitness": -100.0,
+   "trades": 3454
+  },
+  "gen_87": {
+   "portfolio_sharpe": -2.4393524051110558,
+   "portfolio_annual_return_pct": -37.02077964281016,
+   "portfolio_max_dd_pct": -18.200514438895024,
+   "portfolio_total_return_pct": -10.784327154305604,
+   "fees": 207.49997106296092,
+   "fitness": -100.0,
+   "trades": 3195
+  },
+  "gen_88": {
+   "portfolio_sharpe": -1.272419454773572,
+   "portfolio_annual_return_pct": -25.525098260839062,
+   "portfolio_max_dd_pct": -17.128288990669187,
+   "portfolio_total_return_pct": -7.015280485446297,
+   "fees": 174.95454927499844,
+   "fitness": -100.0,
+   "trades": 3355
+  },
+  "gen_89": {
+   "portfolio_sharpe": -0.9121695721874152,
+   "portfolio_annual_return_pct": -16.305590360782183,
+   "portfolio_max_dd_pct": -14.964878406003454,
+   "portfolio_total_return_pct": -4.29795863805969,
+   "fees": 114.39191105497412,
+   "fitness": -100.0,
+   "trades": 3330
+  },
+  "gen_90": {
+   "portfolio_sharpe": -3.440854724106717,
+   "portfolio_annual_return_pct": -53.92867321035636,
+   "portfolio_max_dd_pct": -24.261296610767868,
+   "portfolio_total_return_pct": -17.408857831092266,
+   "fees": 323.12327221360476,
+   "fitness": -100.0,
+   "trades": 3319
+  },
+  "gen_91": {
+   "portfolio_sharpe": -2.6484014755584653,
+   "portfolio_annual_return_pct": -35.921292735152655,
+   "portfolio_max_dd_pct": -18.347395947492434,
+   "portfolio_total_return_pct": -10.402427078167833,
+   "fees": 131.98462067339923,
+   "fitness": -100.0,
+   "trades": 3356
+  },
+  "gen_92": {
+   "portfolio_sharpe": -2.9866362555452883,
+   "portfolio_annual_return_pct": -56.106273213333814,
+   "portfolio_max_dd_pct": -27.488058272302858,
+   "portfolio_total_return_pct": -18.38995452239846,
+   "fees": 352.1873605952768,
+   "fitness": -100.0,
+   "trades": 3290
+  },
+  "gen_93": {
+   "portfolio_sharpe": 1.0950095807156177,
+   "portfolio_annual_return_pct": 25.396170800274696,
+   "portfolio_max_dd_pct": -9.089045297675641,
+   "portfolio_total_return_pct": 5.744288165710815,
+   "fees": 458.85811715292505,
+   "fitness": 1.449369909397404,
+   "trades": 3368
+  },
+  "gen_94": {
+   "portfolio_sharpe": -0.05715361517608941,
+   "portfolio_annual_return_pct": -1.7432031852553376,
+   "portfolio_max_dd_pct": -8.15941881327708,
+   "portfolio_total_return_pct": -0.4330824341374561,
+   "fees": 208.89088872184604,
+   "fitness": -100.0,
+   "trades": 3194
+  },
+  "gen_95": {
+   "portfolio_sharpe": -0.7823146334097356,
+   "portfolio_annual_return_pct": -14.532957303819849,
+   "portfolio_max_dd_pct": -14.281727635039179,
+   "portfolio_total_return_pct": -3.8016408596068785,
+   "fees": 68.03914565390298,
+   "fitness": -100.0,
+   "trades": 1705
+  },
+  "gen_96": {
+   "portfolio_sharpe": -3.2397623915317744,
+   "portfolio_annual_return_pct": -33.109350351928356,
+   "portfolio_max_dd_pct": -13.853929470815643,
+   "portfolio_total_return_pct": -9.447687390182548,
+   "fees": 200.57801521205025,
+   "fitness": -100.0,
+   "trades": 3345
+  },
+  "gen_97": {
+   "portfolio_sharpe": -3.8026480399904634,
+   "portfolio_annual_return_pct": -35.72875572573716,
+   "portfolio_max_dd_pct": -11.919185918658268,
+   "portfolio_total_return_pct": -10.336059272091978,
+   "fees": 413.08827019483147,
+   "fitness": -100.0,
+   "trades": 3516
+  },
+  "gen_98": {
+   "portfolio_sharpe": -3.846659535998274,
+   "portfolio_annual_return_pct": -34.8717888839169,
+   "portfolio_max_dd_pct": -13.889552153521304,
+   "portfolio_total_return_pct": -10.042465137021622,
+   "fees": 206.5965948165957,
+   "fitness": -100.0,
+   "trades": 3246
+  },
+  "gen_99": {
+   "portfolio_sharpe": -3.908131884680805,
+   "portfolio_annual_return_pct": -44.76223398536051,
+   "portfolio_max_dd_pct": -18.76192100768043,
+   "portfolio_total_return_pct": -13.626020479138445,
+   "fees": 286.2773610833625,
+   "fitness": -100.0,
+   "trades": 3344
+  }
+ }
+}

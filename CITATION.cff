@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Re-scoring an LLM-driven trading-strategy evolution a year later: in-sample progress did not predict out-of-sample returns"
+abstract: >-
+  Two ShinkaEvolve runs (November 2025) evolved a 3x-leveraged BTC/ETH/SOL perpetual-futures
+  strategy on one three-month window of hourly OKX data. Every generation is re-scored, unchanged,
+  on the four three-month windows that followed, after reproducing the original evaluator against
+  the fitness recorded at search time (median relative error 0.5% and 0.8%). In-sample fitness rose
+  5.1x and 9.6x; both champions lost money in three of four later windows; in-sample return did not
+  predict compounded out-of-sample return (Spearman -0.03 and -0.28).
+type: software
+authors:
+  - family-names: "Salavatov"
+    given-names: "Rustam"
+    orcid: "https://orcid.org/0009-0002-1620-1897"
+    alias: "fortunto2"
+    affiliation: "SuperDuperAI"
+keywords:
+  - LLM-driven program evolution
+  - ShinkaEvolve
+  - backtest overfitting
+  - out-of-sample evaluation
+  - cryptocurrency perpetual futures
+  - algorithmic trading
+license: MIT
+repository-code: "https://github.com/fortunto2/shinka-trading-oos"
+version: "1.0.0"
+date-released: "2026-12-04"

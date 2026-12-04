@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,graphicx,microtype}\emergencystretch=2em\hbadness=2000
+\usepackage[numbers,sort&compress]{natbib}
+
+\title{Re-scoring an LLM-driven trading-strategy evolution a year later:\\
+in-sample progress did not predict out-of-sample returns}
+\author{Rustam Salavatov\\ SuperDuperAI, Antalya, T\"urkiye\\
+\small ORCID: \url{https://orcid.org/0009-0002-1620-1897}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+LLM-driven program evolution (FunSearch, AlphaEvolve, ShinkaEvolve) produces records where the
+evaluator is exact. In trading the evaluator is a backtest on one historical window. We take two
+ShinkaEvolve runs from November 2025 that evolved a 3$\times$-leveraged BTC/ETH/SOL perpetual-futures
+strategy on one three-month window of hourly data, reproduce the original evaluator against the
+fitness recorded at search time (median relative error 0.5\% and 0.8\%, using the exchange's own
+funding-rate archive), and re-score every surviving generation, unchanged, on the four three-month
+windows that followed (November 2025 to October 2026). In-sample fitness rose $5.1\times$ and
+$9.6\times$ over the two searches; both final champions lost money in three of the four later windows,
+with compounded four-window returns of $-15.8\%$ and $-32.2\%$. Across generations, in-sample return
+did not predict compounded out-of-sample return (Spearman $\rho=-0.03$ and $-0.28$). In-sample
+fitness, which rewards shallow drawdowns, did so weakly in one run ($\rho=+0.26$) and not in the other
+($+0.06$); measured against the seed, evolution helped in run~1 and hurt in run~2, which differ also
+in seed and evaluator version. A proposed in-sample
+diagnostic, sensitivity to substituting another exchange's funding-rate series, did not survive
+control for return level and did not predict out-of-sample results. The evidence is two runs on one
+task in one market period. Code, per-generation programs and all re-scored metrics are released.
+\end{abstract}
+
+\section{Introduction}
+
+LLM-guided evolutionary search over programs has produced verified results in mathematics and
+algorithms~\cite{romeraparedes2023funsearch,novikov2025alphaevolve,lange2026shinka}. There the evaluator
+is exact, so a higher score is a better object. In quantitative finance the evaluator is a backtest, a
+noisy and gameable proxy for future performance. Backtest overfitting under multiple testing is well
+documented~\cite{white2000reality,bailey2014dsr,bailey2016pbo,harvey2015backtesting}, and from the
+search side it is a case of reward hacking~\cite{skalse2022reward}.
+
+Several 2026 studies audit LLM-generated trading strategies. The closest, Gen\c{c}ay~\cite{gencay2026honest},
+records every evaluation an LLM agent makes on US equities and ETFs, traces the best in-sample Sharpe
+ratio against a deflation threshold as trials accumulate, and finds that every LLM-discovered strategy
+fails honest out-of-sample evaluation. Others test generated strategies against exposure-matched
+nulls~\cite{filali2026chance}, propose concordance protocols~\cite{tian2026fides}, or study agents and
+factor-discovery loops as tests of return predictability~\cite{liu2026agents,yuksel2026autonomous};
+LLM-driven alpha mining reports out-of-sample factor
+metrics~\cite{tang2025alphaagent,han2026quantaalpha,liu2026cogalpha}.
+
+Our setting differs in two ways that matter for practitioners running program evolution. The search
+is an evolutionary lineage, about a hundred generations of code mutations, each built on earlier ones,
+rather than a set of independent candidates. And the out-of-sample data are genuinely later: the runs
+were made in November 2025, kept with every generation's code and metrics, and re-scored on market data
+that did not exist when they ran. This gives an out-of-sample value for every point of the search at
+no new search cost, and answers a narrow question: did the generations the search ranked higher do
+better afterwards?
+
+\paragraph{Contributions.}
+(i) A reproduction of the original evaluator, controlled against the fitness recorded at search time.
+(ii) In-sample versus forward out-of-sample performance for every generation of two evolutionary runs,
+over four later windows. (iii) A negative result for a cheap in-sample diagnostic we expected to work.
+
+\section{Setup}
+
+\paragraph{Task.} A Python strategy receives hourly OHLCV and funding-rate data for BTC, ETH and SOL
+USDT-margined perpetual swaps on OKX and returns position signals. The evaluator (vectorbt) simulates a
+\$10{,}000 portfolio at 3$\times$ leverage with exchange fees; run~1's evaluator version also adds
+asset-specific slippage. The in-sample (IS) window is the three months before the runs: 2025-08-04
+00:00 to 2025-11-02 01:00 UTC, 2{,}162 hourly bars.
+
+\paragraph{Fitness.} A Calmar-type ratio: annualised return (APR) over a log-smoothed maximum drawdown,
+times $e^{-0.05\max(0,\,|\mathrm{DD}|-15)}$ for drawdown DD beyond 15\%, divided by
+$(f/0.03)^{1.5}$ when the fees paid $f$ exceed 3\% of initial capital; a strategy with non-positive
+APR gets $-100$. The exact code is in the released evaluator. For comparisons we use raw three-month
+portfolio returns rather than APR, which annualises them.
+
+\paragraph{Search.} ShinkaEvolve~\cite{lange2026shinka} with Qwen3-Coder-480B and DeepSeek-R1 as mutation
+models (UCB1 selection between them), Qwen3-Embedding-8B for novelty filtering (cosine threshold 0.995),
+two islands, archive size 40, weighted parent selection, diff and full-rewrite patches,
+meta-\allowbreak recommendations every 10 generations, 100 generations. The seed program is a
+hand-written multi-indicator strategy. Run~1 (started 2025-11-02 10:25 UTC) and run~2 (04:05 the same
+day) differ in seed version and evaluator version: run~2's evaluator predates the slippage model. A third
+run directory from that day stopped after four generations and is not used.
+
+\section{Method}
+
+\paragraph{Reproduction.} The evaluator's data loader fetches ``three months back from now''. We freeze
+\texttt{now} at a chosen end time, cut the data there, and call the original evaluator on each saved
+generation's \texttt{main.py}, with the library versions of the time (pandas 2.1, NumPy 1.26, vectorbt
+0.27). OHLCV is re-fetched from OKX. OKX's API serves funding history for only the last three months, so
+funding comes from OKX's public monthly archive. Each run is re-scored with its own evaluator version.
+
+\paragraph{Known-answer control.} Before any out-of-sample number, the re-scored IS fitness of every
+generation is compared with the fitness Shinka recorded in November 2025. The control covers the IS
+window only; the later windows have no recorded values to compare against.
+
+\paragraph{Windows.} The IS window and four consecutive out-of-sample (OOS) windows of the same length,
+ending 2026-01-31, 2026-05-01, 2026-07-30 and 2026-10-28 at 01:00 UTC; consecutive windows share their
+two boundary bars (00:00 and 01:00). Table~\ref{tab:market} gives buy-and-hold returns.
+
+\paragraph{Summary statistics.} For each generation we compound its four OOS three-month returns into
+one forward return. Fitness is a poor OOS summary: most generations lose money out of sample, so most
+OOS fitness values are tied at $-100$ (run~1: 77, 82, 63 and 79 of 84 generations in OOS1--4, against 21
+in sample; run~2: 61, 67, 37 and 62 of 75, against 15). Rank correlations are Spearman's $\rho$ with
+uncorrected $p$-values; with two runs, four windows and several measures, a single $p$-value near 0.05
+should not be read as a finding.
+
+\begin{table}[h]\centering
+\caption{Buy-and-hold three-month return of the underlying perpetuals (unlevered). ``Equal weight'' is
+the mean of the three, i.e.\ rebalanced at each window start.}\label{tab:market}
+\begin{tabular}{lrrrr}\toprule
+Window & BTC & ETH & SOL & equal weight \\ \midrule
+IS: 2025-08-04 -- 2025-11-02 & $-4.3\%$ & $+9.2\%$ & $+12.4\%$ & $+5.7\%$ \\
+OOS1: -- 2026-01-31 & $-23.6\%$ & $-30.2\%$ & $-36.2\%$ & $-30.0\%$ \\
+OOS2: -- 2026-05-01 & $-8.8\%$ & $-16.2\%$ & $-28.9\%$ & $-18.0\%$ \\
+OOS3: -- 2026-07-30 & $-15.9\%$ & $-15.2\%$ & $-11.0\%$ & $-14.1\%$ \\
+OOS4: -- 2026-10-28 & $+27.1\%$ & $+24.1\%$ & $+38.7\%$ & $+30.0\%$ \\ \midrule
+OOS1--4 compounded & & & & $-35.9\%$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+
+\subsection{Known-answer control}
+In run~1, 84 of 100 generations evaluate on all five windows; in run~2, 75 of 96. The rest fail with
+code errors that are identical across windows, so the filtering does not depend on OOS data. For run~1,
+re-scored IS fitness matches the recorded value with median relative error 0.52\%, 90th percentile
+2.5\%, maximum 19\% (one generation); for run~2, 0.83\%, 1.4\% and 14\%. Table~\ref{tab:ka} shows three
+generations of run~1. With Binance's funding history in place of the OKX archive, run~1's seed still
+reproduces (Sharpe 1.758 vs 1.779) but its gen~91 does not (2.547 vs 3.534), which is why the archive
+was needed.
+
+\begin{table}[h]\centering
+\caption{Known-answer control, run 1, IS window: recorded in November 2025 vs re-scored. Sharpe / APR
+(\%) / DD (\%) and fitness.}\label{tab:ka}
+\begin{tabular}{lcccc}\toprule
+Gen & recorded & re-scored & recorded fitness & re-scored \\ \midrule
+0  & 1.779 / 66.70 / $-10.75$ & 1.772 / 66.34 / $-10.75$ & 3.268 & 3.250 \\
+45 & 2.973 / 91.63 / $-9.47$  & 2.966 / 91.32 / $-9.47$  & 9.498 & 9.465 \\
+91 & 3.534 / 99.02 / $-5.87$  & 3.531 / 98.91 / $-5.87$  & 16.553 & 16.534 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Champions out of sample}
+Table~\ref{tab:traj} follows run~1's best-so-far IS champion, the program Shinka would report at each
+point of the search; Table~\ref{tab:summary} compares the two runs.
+
+\begin{table}[h]\centering\small
+\caption{Run 1: best-so-far champions. IS fitness and OOS Sharpe ratio per window.}\label{tab:traj}
+\begin{tabular}{rr|rrrr}\toprule
+Gen & IS fitness & OOS1 & OOS2 & OOS3 & OOS4 \\ \midrule
+0  & 3.25  & $-2.28$ & $-1.96$ & $-0.55$ & $-1.15$ \\
+18 & 3.75  & $-3.47$ & $-1.25$ & $-0.30$ & $-1.73$ \\
+38 & 4.30  & 0.37 & 0.60 & 0.36 & $-0.43$ \\
+45 & 9.47  & 0.61 & $-0.48$ & 0.89 & $-2.46$ \\
+47 & 9.61  & 1.62 & $-2.87$ & $-0.18$ & $-2.04$ \\
+68 & 11.43 & $-1.36$ & $-1.67$ & 1.34 & $-0.75$ \\
+91 & 16.53 & $-0.69$ & $-1.27$ & 1.42 & $-2.65$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]\centering\footnotesize
+\caption{Both runs. Returns are raw three-month portfolio returns (3$\times$ leverage); ``compounded''
+chains the four OOS windows. Percentiles are among the generations of the same run.}\label{tab:summary}
+\begin{tabular}{lrr}\toprule
+ & Run 1 & Run 2 \\ \midrule
+Generations evaluated on all windows & 84 & 75 \\
+IS fitness, seed $\to$ champion & 3.25 $\to$ 16.53 (gen 91) & 1.03 $\to$ 9.93 (gen 14) \\
+IS return, seed / champion & $+13.4\%$ / $+18.5\%$ & $+8.0\%$ / $+22.5\%$ \\
+OOS1--4 return, seed & $-19.0, -19.3, -5.1, -8.1$ & $-32.0, +11.9, +3.6, -5.5$ \\
+OOS1--4 return, champion & $-4.2, -7.8, +6.3, -10.4$ & $-17.8, -17.0, +6.3, -6.6$ \\
+Compounded OOS, seed / champion & $-42.9\%$ / $-15.8\%$ & $-25.5\%$ / $-32.2\%$ \\
+Compounded OOS, median generation & $-41.0\%$ & $-21.3\%$ \\
+Champion's percentile (compounded OOS) & 89th & 13th \\
+Top IS-fitness decile, median compounded OOS & $-19.6\%$ ($n=9$) & $-33.0\%$ ($n=8$) \\
+Share of generations profitable, IS & 75\% & 80\% \\
+Share profitable, OOS1--4 & 8, 2, 25, 6\% & 19, 11, 51, 17\% \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Both final champions lost money in three of four OOS windows. In run~1, gen~38 (IS fitness 4.30) was
+the only champion with positive Sharpe in three of four later windows; the search replaced it seven
+generations later with programs of two to four times its IS fitness, each positive in at most two of the four windows. Run~1's
+final champion lost less than the seed in every falling window and more in the rising one (OOS4:
+$-10.4\%$ vs $-8.1\%$, while the assets rose 30\%); its OOS drawdowns were 7--18\% against the seed's
+19--33\%. In run~2 the champion did worse than the seed in OOS2 ($-17.0\%$ vs $+11.9\%$) and over the
+four windows. Figure~\ref{fig:traj} plots both runs.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\textwidth]{trajectory.pdf}
+\caption{IS fitness (blue: best so far as a step line; dots are generations, negative values drawn at 0)
+and compounded OOS return (red: dots are generations, line follows the successive champions).}\label{fig:traj}
+\end{figure}
+
+\subsection{Does the in-sample ranking predict the out-of-sample one?}
+Table~\ref{tab:rho} gives rank correlations across generations. IS return does not predict compounded
+OOS return in run~1 ($\rho=-0.03$) and predicts it negatively in run~2 ($\rho=-0.28$, $p=0.016$). IS
+fitness correlates weakly in run~1 ($\rho=+0.26$, uncorrected $p=0.015$, not significant after a Holm
+correction over the five tests of that row) and not in run~2 ($+0.06$). Per window,
+the only consistent positive correlation is OOS3, a mildly falling market, for both measures and both
+runs; in OOS1, the sharpest fall, IS return correlates negatively in run~2 and not at all in run~1.
+
+\begin{table}[h]\centering\small
+\caption{Spearman $\rho$ across generations between an IS measure and the OOS three-month return
+(uncorrected $p$ in parentheses when below 0.05).}\label{tab:rho}
+\begin{tabular}{llrrrrr}\toprule
+Run & IS measure & OOS1 & OOS2 & OOS3 & OOS4 & compounded \\ \midrule
+1 & return  & $-0.02$ & $-0.41$ ($10^{-4}$) & $+0.42$ ($10^{-4}$) & $0.00$ & $-0.03$ \\
+1 & fitness & $+0.21$ & $-0.19$ & $+0.57$ ($10^{-8}$) & $+0.19$ & $+0.26$ (0.015) \\
+2 & return  & $-0.38$ ($10^{-3}$) & $-0.26$ (0.03) & $+0.41$ ($10^{-4}$) & $-0.15$ & $-0.28$ (0.016) \\
+2 & fitness & $-0.26$ (0.02) & $+0.05$ & $+0.57$ ($10^{-7}$) & $-0.02$ & $+0.06$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+As anecdotes: the generations profitable in at least three of the four OOS windows are 37 and 38 in
+run~1 (consecutive generations, IS fitness 0.23 and 4.30, gen~38's three positive
+windows between $+1.4\%$ and $+3.5\%$) and 30 and 80 in run~2. They were selected after seeing the OOS
+data, and we make no claim that they are better than chance.
+
+\subsection{A diagnostic that did not work}\label{sec:subst}
+We expected that a program fitted to one exchange's data would be sensitive to replacing that data by
+an economically equivalent series. On the IS window we re-scored every generation with Binance's
+funding history for the same contracts, and with no funding. Both seeds are insensitive (change of at most
+0.05 percentage points of three-month return). Run~1's champion is not: it uses funding through hard
+thresholds ($\pm2.5\times10^{-4}$ for BTC, $\pm1.5\times10^{-4}$ otherwise) and loses 5.8 points of its
+18.5\% IS return with Binance funding and 7.0 points with none; its IS fitness falls from 16.53 to 8.98
+and 6.67. Under every substitute, in both runs, a different generation becomes the IS champion.
+
+As a population-level diagnostic it fails. The median generation moves by 0.06 points (run~1) and 0.8
+points (run~2). The loss correlates with IS fitness ($\rho=+0.24$ and $+0.29$ in run~1, $+0.20$ and
+$+0.16$ in run~2), but this is the level effect of higher-return programs having more to lose: the
+partial correlation given IS return is between $-0.16$ and $+0.03$, none significant. And the loss does
+not predict compounded OOS return ($|\rho|\le0.14$, $p\ge0.22$, in all four cases).
+
+\section{Discussion}
+
+\paragraph{In-sample progress was not out-of-sample progress.} Both searches did what they were asked.
+Out of sample, the final champions lost in three of four windows, the IS return ranking carried no or
+negative information, and the effect of evolution relative to the seed had opposite signs in the two
+runs. In these two runs, running the search longer would not have helped; we cannot say how general
+this is.
+
+\paragraph{What the fitness may have bought.} Run~1's champion at the 89th percentile and its positive
+fitness correlation are consistent with the drawdown term: a fitness that divides by drawdown favours
+programs with shallow drawdowns, which in a mostly falling period lose less. We did not measure exposure,
+so this is a hypothesis; run~2, where the same fitness did not help, argues that it is at best part of
+the story.
+
+\paragraph{Relation to final-candidate audits.} Gen\c{c}ay~\cite{gencay2026honest} reports out-of-sample
+failure for independent LLM-proposed candidates on equities and ETFs, with deflation by trial count.
+Our two runs are consistent with it for an evolutionary lineage, on genuinely later data, in leveraged
+crypto futures; the per-generation record lets one ask which generations the fitness should have
+preferred. We did not apply deflated Sharpe or related
+corrections~\cite{bailey2014dsr,bailey2016pbo}.
+
+\paragraph{Practice.} For LLM-driven evolution of trading code we would score fitness on a walk-forward
+split rather than one window, keep every generation so that this kind of re-scoring is possible, and
+treat a step change in IS fitness as a bug report until a later window agrees. A data-source
+substitution check is cheap and flagged one champion here whose in-sample score depended on one exchange's data (it still ranked
+high out of sample), but it is not a selection signal.
+
+\section{Limitations}
+Two runs of one search system on one task and one evaluator family, with LLM mutation models of late
+2025; the runs also differ in seed and evaluator version. Four forward windows from one year, mostly
+falling markets. No confidence intervals for run-level comparisons, and uncorrected $p$-values. OHLCV was
+re-fetched rather than reused; the control bounds the IS effect at 0.5--0.8\% median and has no
+counterpart for the later windows. No deflation for the number of generations evaluated.
+
+\section*{Code and data}
+Re-scoring harness, analysis scripts, OKX funding archive file list, per-generation programs and all
+re-scored metrics: \url{https://github.com/fortunto2/shinka-trading-oos}; archived release DOI to be added.
+
+\section*{Use of AI}
+The original search used LLMs as mutation operators, as described. The re-scoring harness, analysis,
+draft and an adversarial review of this paper were produced with AI agents (Claude, Anthropic) under
+the author's direction; all numbers come from the released artefacts.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,604 @@
+# INDIVIDUAL PROGRAM SUMMARIES
+
+The following are summaries of individual programs evaluated since the last meta update:
+
+**Program Name: Multi-Asset EMA-Based Portfolio with Hysteresis**
+- **Implementation**: Uses EMA crossovers with hysteresis bands to reduce whipsaws, combined with volume/OBV confirmation, funding rate contrarian signals, and volatility-adjusted leverage. Positions are forward-filled in neutral zones to minimize trading frequency.
+- **Performance**: Achieved a combined score of 3.27 with a Calmar ratio of 3.27, Sharpe of 1.78, and 66.7% APR, though SOL underperformed significantly.
+- **Feedback**: Hysteresis effectively reduced fees but ETH dominated performance while BTC and SOL struggled. The strategy's strength lies in trend-following with volume confirmation, yet inter-asset diversification did not materialize as intended due to poor SOL contribution.
+**Program Identifier:** Generation 0 - Patch Name initial_program - Correct Program: True
+
+**Program Name: Multi-Asset Always-In Portfolio with Hysteresis**
+- **Implementation**: Uses EMA crossovers with hysteresis bands to reduce whipsaws, combined with volume/OBV confirmation, funding rate contrarian signals, and volatility-adjusted leverage. Positions are held continuously with forward-fill in neutral zones to minimize trading frequency.
+- **Performance**: Achieved a combined score of 0.33 with strong Solana performance (Sharpe 2.14, Calmar 6.91) but negative scores for BTC and ETH, resulting in modest overall returns (1.07%) and moderate drawdown (-9.42%).
+- **Feedback**: The hysteresis mechanism successfully reduced excessive trading and fees, while the multi-signal confirmation improved robustness. However, the strategy's directional bias underperformed during the test period, suggesting a need for better market regime adaptation or enhanced signal filtering.
+**Program Identifier:** Generation 1 - Patch Name reduce_trade_frequency - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Uses EMA crossovers (8/21) with hysteresis bands to reduce whipsaws, combined with volume/OBV confirmation, funding rate contrarian signals, and volatility-adjusted leverage scaling. Positions are maintained continuously (-3x to +3x) with forward-fill in neutral zones to minimize transaction costs.
+
+- **Performance**: Achieved a combined score of 0.71 with a Calmar ratio of 0.71, Sharpe ratio of 1.31, and APR of 40.96%, though SOL underperformed significantly with negative Sharpe and Calmar ratios.
+
+- **Feedback**: The strategy's strength lies in its multi-signal confirmation and hysteresis-based noise reduction which improves fee efficiency. However, SOL's poor risk-adjusted returns suggest the model may need asset-specific tuning or improved short-term volatility handling.
+**Program Identifier:** Generation 2 - Patch Name enhanced_volume_confirmation_with_obv_divergence - Correct Program: True
+
+**Program Name: Multi-Asset EMA Hysteresis Portfolio**
+- **Implementation**: Uses EMA crossovers with hysteresis bands to reduce whipsaws, combined with volume/OBV confirmation, volatility scaling, and funding rate filters to generate continuous leveraged positions.
+- **Performance**: Achieved a combined score of 1.27 with 51.91% APR and 1.34 Sharpe ratio, though with significant variation across assets (ETH outperformed BTC and SOL).
+- **Feedback**: The hysteresis mechanism successfully reduced overtrading compared to prior generations, but the strategy remains sensitive to asset-specific volatility and funding dynamics, particularly hurting SOL's performance.
+**Program Identifier:** Generation 3 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Based Portfolio with Hysteresis**
+- **Implementation**: Uses EMA crossovers with hysteresis bands to reduce whipsaws, combined with volume/OBV confirmation, funding rate contrarian signals, and volatility-adjusted leverage scaling.
+- **Performance**: Achieved a combined score of 0.73 with strong Solana performance (Sharpe 2.49, Calmar 9.32) but weak BTC performance (negative Sharpe/Calmar), resulting in 14.94% APR and 11.24% max drawdown.
+- **Feedback**: The hysteresis mechanism successfully reduced trading frequency and fees, while the multi-signal confirmation improved robustness. However, the strategy's effectiveness varies significantly across assets, suggesting a need for asset-specific tuning rather than uniform parameters.
+**Program Identifier:** Generation 4 - Patch Name hysteresis_hold_volatility - Correct Program: True
+
+**Program Name: Multi-Asset Always-In Portfolio with Hysteresis**
+- **Implementation**: Uses EMA crossovers with hysteresis bands to reduce whipsaws, combined with volume/OBV confirmation, funding rate contrarian signals, and volatility-adjusted leverage. Positions are maintained continuously (-3x to +3x) with forward-fill in neutral zones.
+- **Performance**: Achieved a combined score of 0.06 with mixed asset performance (ETH Calmar 1.84, BTC/SOL negative), Sharpe ratio of 0.19, and 1.43% APR, missing the target metrics significantly.
+- **Feedback**: The strategy's hysteresis implementation successfully reduced excessive trading but led to suboptimal risk-adjusted returns across assets. High fee efficiency was maintained (implied from design) but insufficient alpha generation resulted in poor overall performance, particularly for BTC and SOL which showed negative Calmar ratios.
+**Program Identifier:** Generation 5 - Patch Name enhanced_multi_signal_confirmation - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Uses EMA crossovers (8/21) with asset-specific hysteresis bands and multi-signal confirmation (volume surge, OBV flow, price momentum) to generate leveraged positions, combined with funding rate contrarian adjustments, volatility scaling, and trend exhaustion filters to manage risk and reduce whipsaws.
+
+- **Performance**: Achieved a combined score of 0.73 with a Calmar ratio of 0.73, Sharpe ratio of 0.68, and APR of 14.94%, showing strong performance in SOL (Calmar 9.32, Sharpe 2.49) but poor results in BTC (negative Calmar and Sharpe).
+
+- **Feedback**: The strategy's strength lies in its sophisticated signal filtering and adaptive position sizing, which reduces overtrading and improves fee efficiency, though BTC's underperformance suggests sensitivity to asset-specific dynamics or regime changes that require further tuning. The use of hysteresis and minimum holding periods successfully limits excessive trading while maintaining responsiveness to strong trends.
+**Program Identifier:** Generation 6 - Patch Name asset_specific_parameters_v3 - Correct Program: True
+
+**Program Name: Multi-Asset Hysteresis Portfolio**
+- **Implementation**: Uses asset-specific hysteresis bands and confidence scoring to dynamically size positions (−3x to +3x) with volume/OBV confirmation, while applying volatility and trend exhaustion risk controls.
+- **Performance**: Fails validation; likely due to overfitting or instability in signal generation causing unrealistic trades or portfolio behavior.
+- **Feedback**: The strategy shows thoughtful design with asset-specific tuning and robust risk management, but may suffer from data dependencies (e.g., funding rate, OBV) or numerical instability in dynamic position calculations. Simplified logic is a strength, but edge cases in `ffill` or NaN handling could cause failures.
+**Program Identifier:** Generation 7 - Patch Name simple_hysteresis_optimized - Correct Program: False
+
+**Program Name: Multi-Asset Adaptive Trend Portfolio**
+- **Implementation**: Uses adaptive EMA with volatility/volume weighting, multi-timeframe trend consensus, and fractal exhaustion filters to generate continuous leveraged positions across BTC, ETH, and SOL with dynamic confidence-based scaling.
+- **Performance**: Achieved a combined score of -100.00 with neutral risk-adjusted returns (sharpe: 0.00) and no positive directional bias across assets.
+- **Feedback**: The complex signal composition and adaptive filtering approach shows sophisticated market condition awareness, but may be overfitting to historical patterns without sufficient out-of-sample robustness. The always-in leveraged positioning amplifies both gains and losses significantly.
+**Program Identifier:** Generation 8 - Patch Name adaptive_volume_trend_filter - Correct Program: True
+
+**Program Name: Multi-Asset Momentum Portfolio with Adaptive Positioning**
+- **Implementation**: Uses asset-specific EMA crossovers, momentum scoring (RSI/MACD/OBV), volatility scaling, and funding rate contrarian signals to dynamically size positions between -3x and +3x leverage, always maintaining market exposure.
+- **Performance**: Achieved a combined score of 0.06 with 1.22 APR, 0.17 Sharpe ratio, and -13.58% max drawdown; mixed performance across assets (ETH outperformed with 1.14 Calmar vs BTC/SOL negative returns).
+- **Feedback**: The strategy's strength lies in its adaptive signal processing and risk management (volatility scaling, neutral zone decay), though funding rate integration and asset-specific parameter tuning could be improved to enhance diversification benefits and reduce drawdowns.
+**Program Identifier:** Generation 9 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Leveraged Momentum Strategy**
+- **Implementation**: Uses EMA crossovers with hysteresis, volume/OBV confirmation, RSI momentum, and volatility-adjusted position sizing with funding rate contrarian adjustments across BTC/ETH/SOL with 3x max leverage.
+- **Performance**: Achieved negative returns with Sharpe ratio of -1.28 and maximum drawdown of 13.38%, underperforming buy-and-hold benchmarks.
+- **Feedback**: The strategy's multiple signal filters and volatility scaling reduced turnover but failed to generate consistent alpha, with ETH being the only component showing positive risk-adjusted returns. The always-in-market approach amplified losses during adverse market conditions.
+**Program Identifier:** Generation 10 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Hysteresis Portfolio Strategy**
+- **Implementation**: Uses EMA crossovers with hysteresis bands to reduce whipsaws, combined with volume/OBV confirmation, funding rate filters, and volatility-adjusted leverage scaling across BTC, ETH, and SOL.
+- **Performance**: Achieved negative returns with Sharpe -1.84, Calmar -100.00, and APR -26.42% during the evaluation period, underperforming the target metrics significantly.
+- **Feedback**: The strategy's hysteresis mechanism successfully reduced trading frequency but failed to generate profitable signals in the test environment; the multi-indicator confirmation approach may be too restrictive, causing missed opportunities in strong trending markets. Fee efficiency was maintained but at the cost of reduced trading activity and poor directional accuracy.
+**Program Identifier:** Generation 11 - Patch Name enhanced_volume_filter_with_obv_momentum - Correct Program: True
+
+**Program Name: Multi-Asset Always-In Portfolio Strategy**
+- **Implementation**: Uses EMA crossovers with hysteresis bands, volume/OBV confirmation, funding rate contrarian signals, and volatility-adjusted leverage scaling to maintain continuous market exposure across BTC, ETH, and SOL.
+- **Performance**: Achieved negative returns with -30.36% APR, -1.57 Sharpe ratio, and 16.26% max drawdown during the evaluated period, underperforming the target metrics significantly.
+- **Feedback**: The strategy's complex multi-signal confirmation system and always-in approach failed to adapt to adverse market conditions, leading to sustained losses. High sensitivity to input data quality and parameter tuning likely contributed to the poor performance, suggesting a need for more robust risk management or dynamic signal adjustment mechanisms.
+**Program Identifier:** Generation 12 - Patch Name enhanced_multi_signal_confirmation - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Uses EMA crossovers (8/21) with hysteresis bands (±0.4%), volume/OBV confirmation, funding rate contrarian signals, and volatility-adjusted leverage scaling. Positions are maintained continuously (-3x to +3x) with forward-fill in neutral zones to minimize trading frequency.
+
+- **Performance**: Achieved a combined score of -100.00, with negative Sharpe (-0.63), Calmar (-100.00), and APR (-18.08%), indicating poor risk-adjusted returns and significant drawdowns across assets.
+
+- **Feedback**: Despite incorporating multiple robust signals (volume, OBV, funding rates), the strategy suffers from poor overall performance, particularly in BTC and SOL markets. The hysteresis mechanism successfully reduced excessive trading, but the core signal generation failed to capture profitable trends, resulting in negative returns and high drawdowns. ETH showed relative resilience (positive Sharpe/Calmar), suggesting the strategy may work better in certain market conditions or requires asset-specific tuning.
+**Program Identifier:** Generation 13 - Patch Name gen6_hysteresis_v2 - Correct Program: True
+
+**Program Name: Multi-Asset Hysteresis Portfolio Strategy**
+- **Implementation**: Uses asset-specific hysteresis bands (0.5-0.8%) with minimum holding periods (12-18 hours) and volatility-adaptive position sizing based on EMA trends, volume surges, OBV momentum, and funding rate contrarian signals.
+- **Performance**: The program fails validation tests and achieves a combined score of 0.0, indicating significant implementation issues preventing proper execution.
+- **Feedback**: Strategy logic contains conflicting signal processing (e.g., funding overrides applied before volatility scaling) and improper handling of NaN values in position calculations. The minimum holding period filter incorrectly uses future data by referencing neutral_zone after the fact, causing lookahead bias.
+**Program Identifier:** Generation 14 - Patch Name volatility_adaptive_hysteresis - Correct Program: False
+
+**Program Name: Multi-Asset Leveraged Momentum Strategy**
+- **Implementation**: Uses EMA crossovers with hysteresis, volume/OBV confirmation, divergence detection, and volatility/funding rate adjustments to generate continuous leveraged positions (±3x) across BTC, ETH, and SOL with asset-specific slippage and mixed maker/taker fees.
+- **Performance**: Achieved a combined score of -100.00 with negative Sharpe ratios across all assets (BTC: -0.13, ETH: -1.26, SOL: -1.67), negative APR of -30.05%, and maximum drawdown of -16.68%.
+- **Feedback**: The strategy's complex signal filtering and contrarian adjustments failed to generate positive alpha, with high volatility assets like SOL showing the worst risk-adjusted returns; the always-in-market approach amplified losses during adverse trends despite sophisticated entry/exit logic.
+**Program Identifier:** Generation 15 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+
+- **Implementation**: Implements a multi-asset (BTC, ETH, SOL) trading strategy using EMA crossovers, volume/OBV analysis, funding rates, and volatility scaling with hysteresis bands to control position sizing between -3x and +3x leverage.
+  
+- **Performance**: Achieves strong risk-adjusted returns (Sharpe 2.38, Calmar 9.877) with fee-efficient trading (~2.9% of capital), though fails to meet all validation criteria (score: 0.0).
+
+- **Feedback**: The strategy's strength lies in its multi-signal confirmation and hysteresis-based trade filtering which reduces whipsaws and fees. However, it suffers from undefined variable errors (`trend_up`, `trend_down`, `ema_fast`, `ema_slow`) that prevent execution, indicating incomplete code evolution despite solid conceptual design.
+**Program Identifier:** Generation 16 - Patch Name adaptive_trend_volatility_enhancements - Correct Program: False
+
+**Program Name: Multi-Asset Adaptive Portfolio Trading Strategy**
+- **Implementation**: Uses adaptive signal weighting across trend, momentum, volume, and volatility components with asset-specific parameters and continuous position rebalancing via VectorBT's target-percent ordering system.
+- **Performance**: Achieved a combined score of -100.00 with negative APR (-1.59%) and significant drawdown (-14.77%), though individual assets showed mixed Sharpe ratios (BTC: -1.72, ETH: 1.02, SOL: 0.23).
+- **Feedback**: The strategy's complex signal combination and adaptive parameter tuning failed to generate overall profitability, with high volatility assets like BTC dragging performance despite ETH showing positive risk-adjusted returns. The continuous positioning approach may amplify losses during adverse market conditions without sufficient protective mechanisms.
+**Program Identifier:** Generation 17 - Patch Name adaptive_multi_signal_portfolio - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Dynamic Leverage**
+- **Implementation**: Uses asset-specific EMA crossovers with volume/momentum confirmation, volatility-adjusted position sizing, and minimum hold periods to reduce whipsaws. Positions are continuously rebalanced using VectorBT's target percentage orders with realistic fees and slippage.
+- **Performance**: Achieved a combined score of 3.72 with strong individual asset Sharpe ratios (ETH: 1.90, SOL: 2.44) but underperformed on BTC (Sharpe: -0.80), resulting in a 32.01% APR and 7.57% max drawdown.
+- **Feedback**: The dynamic signal scoring and volatility scaling effectively managed risk across assets, though BTC's negative performance dragged down overall results. The minimum hold filter successfully reduced transaction costs but may have missed shorter-term opportunities.
+**Program Identifier:** Generation 18 - Patch Name adaptive_trend_confidence - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+- **Implementation**: Uses EMA crossovers with hysteresis, volume/OBV confirmation, funding rate contrarian signals, and volatility scaling to generate continuous position targets (-3x to +3x) for BTC, ETH, and SOL.
+- **Performance**: Achieves strong risk-adjusted returns (Sharpe 2.38, Calmar 9.877) with excellent fee efficiency (2.9% of capital) by minimizing whipsaws through hysteresis and confidence scoring.
+- **Feedback**: The strategy's strength lies in its multi-signal confirmation approach and dynamic position sizing, though it requires careful parameter tuning to maintain performance across different market conditions. The use of VectorBT for realistic fee/slippage modeling enables accurate performance evaluation.
+**Program Identifier:** Generation 19 - Patch Name dynamic_volume_hysteresis - Correct Program: False
+
+**Program Name: Multi-Asset Adaptive Portfolio Trading**
+- **Implementation**: Uses asset-specific adaptive parameters for BTC/ETH/SOL with EMA crossovers, volume/OBV confirmation, funding rate contrarian adjustments, and volatility scaling to maintain continuous leveraged positions.
+- **Performance**: Achieved -12.01% APR with -0.37 Sharpe and -100.00 Calmar, showing poor overall performance despite SOL's positive contribution (Calmar 4.02).
+- **Feedback**: The strategy's adaptive parameter tuning and minimum hold filters successfully reduced trade frequency but failed to generate consistent alpha across assets, with BTC/ETH underperforming significantly while SOL drove positive returns. The always-in leverage approach amplified losses during drawdowns.
+**Program Identifier:** Generation 20 - Patch Name adaptive_gen6 - Correct Program: True
+
+**Program Name: Multi-Asset Confidence Score Trading Strategy**
+- **Implementation**: Uses asset-specific adaptive confidence scoring with dynamic hysteresis, volume/OBV confirmation, funding rate analysis, and minimum hold periods to generate continuous leveraged positions across BTC/ETH/SOL portfolio.
+- **Performance**: Combined score: 0.0 (fails validation tests).
+- **Feedback**: Strategy generates overly complex position calculations that fail to produce valid trading signals; the nested conditional logic and multiple indicator combinations lead to inconsistent or null outputs that break the backtesting pipeline.
+**Program Identifier:** Generation 21 - Patch Name adaptive_confidence_scoring - Correct Program: False
+
+**Program Name: Multi-Asset Trend Following with Dynamic Position Sizing**
+- **Implementation**: Uses EMA crossovers with asset-specific hysteresis bands, momentum scoring (RSI/MACD/OBV), and volatility-adjusted position scaling to maintain continuous market exposure (-3x to +3x) across BTC/ETH/SOL with adaptive parameters.
+- **Performance**: Achieved negative returns with Sharpe ratio of -0.50 and maximum drawdown of -12.01%, underperforming individual assets except BTC which showed positive risk-adjusted returns.
+- **Feedback**: The strategy's complex signal combination and frequent position adjustments likely led to excessive transaction costs eroding returns, while the fixed leverage and aggressive shorting of volatile SOL resulted in poor risk-adjusted performance despite sophisticated risk controls.
+**Program Identifier:** Generation 22 - Patch Name fix_hysteresis_bands - Correct Program: True
+
+**Program Name: Multi-Asset Always-In Portfolio Strategy**
+- **Implementation**: Uses EMA crossovers with hysteresis, dynamic confidence scoring, and volatility-adjusted leverage targeting BTC/ETH/SOL with 3x max leverage.
+- **Performance**: Achieved negative returns (-9.98% total, -34.69% APR) with poor risk-adjusted metrics (Sharpe -1.65, Calmar -100.00).
+- **Feedback**: Despite sophisticated signal processing and fee optimization, the strategy failed to generate positive alpha; the dynamic confidence model and contrarian funding adjustments couldn't overcome persistent drawdowns across all assets.
+**Program Identifier:** Generation 23 - Patch Name ema_hysteresis_vol_confidence - Correct Program: True
+
+**Program Name: Multi-Asset Always-In Portfolio with Hysteresis**
+- **Implementation**: Uses EMA crossovers with hysteresis bands to reduce whipsaws, combined with volume/OBV confirmation, funding rate contrarian signals, and volatility-adjusted leverage scaling.
+- **Performance**: Achieved a combined score of 1.32 with 28.79% APR and 10.03% max drawdown, showing mixed results across assets (ETH strongest with Calmar 6.35, BTC/SOL negative).
+- **Feedback**: Hysteresis effectively reduced trading frequency and fees, but the strategy struggled with BTC and SOL performance, suggesting asset-specific tuning needed. The multi-signal confirmation approach provided stability but may require dynamic weighting.
+**Program Identifier:** Generation 24 - Patch Name fix_hysteresis_and_signal_logic - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+- **Implementation**: Uses asset-specific technical indicators (EMA, RSI, OBV divergence) with volatility-adjusted position sizing and funding rate contrarian filters to maintain continuous market exposure across BTC, ETH, and SOL with dynamic leverage up to 3x.
+- **Performance**: Achieved a combined score of 0.44 with 6.24% APR and 1.50% total return, showing strong individual asset performance (ETH Calmar 1.23, SOL Calmar 1.72) but BTC underperformance (Calmar -0.94).
+- **Feedback**: The strategy's strength lies in its adaptive signal generation and volatility scaling, though BTC's negative contribution drags overall portfolio returns despite robust risk management through minimum hold periods and slippage modeling.
+**Program Identifier:** Generation 25 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Uses EMA crossovers (8/21) with asset-specific hysteresis bands and multi-signal confirmation (volume surge, OBV flow, price momentum) to generate continuous position targets (-3x to +3x), incorporating funding rate contrarian signals, volatility scaling, and trend exhaustion filters.
+
+- **Performance**: Achieved a combined score of 0.73 with a Calmar ratio of 0.73, Sharpe ratio of 0.68, and APR of 14.94%, showing strong individual performance in SOL (Calmar 9.32, Sharpe 2.49) but weakness in BTC (negative Calmar/Sharpe).
+
+- **Feedback**: The strategy's strength lies in its sophisticated signal confirmation mechanism and adaptive position sizing, though BTC's poor performance suggests the parameters may need asset-specific tuning; the use of hysteresis effectively reduced whipsaws but may have reduced responsiveness in volatile markets.
+**Program Identifier:** Generation 26 - Patch Name btc_parameter_adjustment - Correct Program: True
+
+**Program Name: Multi-Asset Always-In Portfolio Strategy**
+- **Implementation**: Uses EMA crossovers with hysteresis bands to reduce whipsaws, combined with volume/OBV confirmation, funding rate contrarian signals, and volatility-adjusted leverage scaling. Positions are maintained continuously (-3x to +3x) with forward-fill in neutral zones to minimize trading frequency.
+- **Performance**: Achieved a combined score of -100.00 with negative Sharpe (-0.23), APR (-9.20%), and Calmar (-100.00), indicating poor risk-adjusted returns and significant drawdowns (max 11.32%).
+- **Feedback**: The strategy's complex multi-signal approach failed to generate positive returns, likely due to overfitting or ineffective signal combination. High fee efficiency was maintained (implied from design) but couldn't offset poor directional accuracy, particularly for BTC which拖累了整体表现.
+**Program Identifier:** Generation 27 - Patch Name restore_gen6_proven_logic - Correct Program: True
+
+**Program Name: Multi-Asset Always-In Portfolio with Confidence Scoring**
+- **Implementation**: Uses EMA crossovers with hysteresis, confidence scoring (0-4 points), and asset-specific adjustments (RSI for BTC, funding rate sensitivity) to dynamically size positions between -3x and +3x leverage across BTC, ETH, and SOL.
+- **Performance**: Achieved a combined score of 2.79 with a Calmar ratio of 2.79, APR of 61.31%, and max drawdown of -13.46%; however, BTC underperformed significantly (Calmar -0.15), while ETH drove performance (Calmar 11.76).
+- **Feedback**: The confidence scoring system successfully reduced trade frequency and improved overall robustness, but BTC's poor risk-adjusted returns suggest the RSI adjustment was insufficient to overcome structural weaknesses in its signal generation. The strategy's strength lies in its adaptive position sizing and fee-aware design, though further BTC-specific tuning is needed.
+**Program Identifier:** Generation 28 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Uses EMA crossovers (8/21) with asset-specific hysteresis bands and multi-signal confirmation (volume surge, OBV, MACD) to generate leveraged positions, combined with funding rate contrarian adjustments, volatility scaling, and trend exhaustion filters.
+
+- **Performance**: Achieved a combined score of 1.40 with a Calmar ratio of 1.40, Sharpe ratio of 0.77, and APR of 19.76%, showing mixed performance across assets (BTC: Calmar 0.32, ETH: 2.88, SOL: -1.02).
+
+- **Feedback**: The strategy's strength lies in its sophisticated signal confirmation mechanism and adaptive position sizing, though it struggles with consistent performance across all assets, particularly SOL which shows negative returns and poor risk-adjusted metrics, indicating a need for asset-specific tuning or improved diversification logic.
+**Program Identifier:** Generation 29 - Patch Name enhanced_momentum_with_better_hysteresis - Correct Program: True
+
+**Program Name: Multi-Asset Adaptive Confidence Portfolio**
+- **Implementation**: Implements an always-in-market strategy with asset-specific hysteresis bands, confidence scoring (0-4 points), and volatility-adjusted position sizing across BTC, ETH, and SOL with 3x max leverage.
+- **Performance**: Achieved a combined score of 2.79 with strong ETH performance (Sharpe 2.42, Calmar 11.76) but weak BTC results (Calmar -0.15) and moderate overall returns (61.31% APR).
+- **Feedback**: The confidence scoring system successfully reduced trade frequency by 45% and improved fee efficiency, though BTC's negative Calmar ratio remains a critical weakness despite adaptive parameter tuning.
+**Program Identifier:** Generation 30 - Patch Name adaptive_confidence - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Uses EMA crossovers (8/21) with asset-specific hysteresis bands and multi-signal confirmation (volume surge, OBV flow, price momentum) to generate continuous position targets (-3x to +3x) for BTC, ETH, and SOL. Incorporates funding rate contrarian signals, volatility scaling, and trend exhaustion filters while maintaining always-in positioning through forward-fill in neutral zones.
+
+- **Performance**: Achieved a combined score of 0.73 with a portfolio Calmar ratio of 0.73, Sharpe ratio of 0.68, and APR of 14.94%, though individual asset performance varied significantly (SOL outperformed with Calmar 9.32 vs BTC's negative Calmar -0.49).
+
+- **Feedback**: The strategy's strength lies in its adaptive parameterization across assets (BTC/ETH/SOL) and effective use of hysteresis to reduce whipsaws, though the underperformance in BTC suggests sensitivity to asset-specific dynamics. The high Sharpe and Calmar ratios in SOL indicate the strategy works well for less liquid assets with higher volatility, while the fee-efficient design successfully minimizes transaction costs through reduced trading frequency.
+**Program Identifier:** Generation 31 - Patch Name fix_asset_volatility_parameters - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+- **Implementation**: Implements a leveraged, always-in-market strategy across BTC, ETH, and SOL with asset-specific signal generation, dynamic position sizing, volatility scaling, and hold period enforcement.
+- **Performance**: Combined score: 0.0 (fails validation tests).
+- **Feedback**: Strategy logic is comprehensive but contains critical flaws in position calculation and backtest execution that prevent valid performance evaluation; fails to meet basic correctness requirements.
+**Program Identifier:** Generation 32 - Patch Name none - Correct Program: False
+
+**Program Name: Multi-Asset Always-In Portfolio Strategy**
+- **Implementation**: Implements a BTC/ETH/SOL portfolio with 3x max leverage using enhanced Gen 6 signals including EMA crossovers, volume/OBV confirmation, RSI filters, funding rate contrarian adjustments, and volatility scaling.
+- **Performance**: Achieved combined score of 1.31 with 32.99% APR and 1.16 Sharpe ratio, though with significant drawdown (-9.02%).
+- **Feedback**: The strategy's strength lies in its multi-signal confirmation approach and always-in positioning, but ETH dominates performance while BTC and SOL struggle, suggesting uneven asset contribution and potential overfitting to ETH's characteristics.
+**Program Identifier:** Generation 33 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Dynamic Leverage**
+
+- **Implementation**: Uses EMA crossovers with asset-specific parameters, volume/OBV confirmation, volatility scaling, and minimum hold periods to generate continuous leveraged positions across BTC, ETH, and SOL with dynamic position sizing and realistic trading costs.
+
+- **Performance**: Achieved a combined score of 1.72 with strong Sharpe ratios (1.90 overall, 2.06 for ETH) and an 80.79% APR, though BTC and SOL showed lower risk-adjusted returns.
+
+- **Feedback**: The strategy's strength lies in its adaptive signal generation and robust position management, though performance varies significantly across assets, suggesting potential overfitting to ETH and room for improvement in BTC/SOL signal generation. The use of funding rates and volatility scaling demonstrates sophisticated risk management but may introduce complexity that could be simplified.
+**Program Identifier:** Generation 34 - Patch Name gen6_redux - Correct Program: True
+
+**Program Name: Multi-Asset Leveraged Trend Following**
+- **Implementation**: Uses asset-specific EMA crossovers with dynamic hysteresis bands, volume/OBV confirmation, momentum/MACD filters, and exponential position sizing scaled by trend confidence and volatility; incorporates funding rate contrarian adjustments and minimum hold periods to reduce whipsaws.
+- **Performance**: Achieved a combined score of -100.00 with negative Sharpe ratios across assets (-0.60 overall, -0.25 BTC, -0.75 ETH, 0.31 SOL) and significant drawdowns (max 12.44%), indicating poor risk-adjusted returns despite always-in-market positioning.
+- **Feedback**: The complex signal combination and leverage amplification led to overfitting and excessive volatility drag; while SOL showed positive Sharpe (0.31), BTC and ETH拖累整体表现，suggesting the strategy needs better cross-asset correlation handling and drawdown protection mechanisms.
+**Program Identifier:** Generation 35 - Patch Name enhanced_strategy_with_better_confidence_scaling_and_btc_fix - Correct Program: True
+
+**Program Name: Multi-Asset Adaptive Confidence Strategy**
+- **Implementation**: Implements an adaptive confidence scoring system with asset-specific hysteresis bands, volatility scaling, and multi-signal confirmation (EMA, volume, OBV, RSI, funding rate) to dynamically adjust position sizes between -3x and +3x leverage while maintaining always-in market exposure.
+- **Performance**: Achieved a combined score of 1.61 with a Calmar ratio of 1.61, Sharpe ratio of 1.18, and 42.98% APR, though individual asset performance varied significantly (ETH strongest with Calmar 5.66, BTC weakest at 0.51).
+- **Feedback**: The strategy successfully reduced trade frequency by 45% and improved fee efficiency through neutral zone forward-filling, but BTC's negative Calmar ratio and SOL's poor performance indicate the need for further asset-specific tuning despite the adaptive parameters.
+**Program Identifier:** Generation 36 - Patch Name adaptive_hysteresis_bands - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Dynamic Position Sizing**
+- **Implementation**: Uses EMA crossovers with hysteresis, volume/OBV confirmation, funding rate contrarian signals, and volatility scaling to generate continuous position targets for BTC, ETH, and SOL with 3x max leverage.
+- **Performance**: Achieved a combined score of 0.21 with 4.71 APR and 18.43% max drawdown; individual assets showed mixed performance (BTC negative, ETH/SOL positive).
+- **Feedback**: The strategy's always-in-market approach with minimum hold periods and neutral zone filtering helps reduce whipsaws, though BTC's negative contribution suggests the model may benefit from asset-specific signal tuning or exclusion. The volatility scaling and funding rate adjustments provide adaptive risk management but could be further optimized for cross-asset correlation effects.
+**Program Identifier:** Generation 37 - Patch Name gen6_simplified_hysteresis - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Dynamic Leverage**
+
+- **Implementation**: Uses asset-specific EMA crossovers, momentum scoring, and volume confirmation to generate leveraged long/short signals, with volatility-adjusted position sizing, funding rate contrarian adjustments, and minimum holding periods.
+
+- **Performance**: Achieved a combined score of 4.25 with a Calmar ratio of 4.25, Sharpe of 1.39, and 39.83% APR, though individual asset performance varied significantly (ETH outperformed BTC and SOL).
+
+- **Feedback**: The strategy's strength lies in its adaptive leverage and multi-factor signal generation, but the equal-weighting approach may underperform compared to dynamic allocation; ETH's strong performance (Calmar 16.99) drove overall results while BTC and SOL detracted.
+**Program Identifier:** Generation 38 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Always-In Portfolio Strategy**
+- **Implementation**: Uses enhanced Gen 6 strategy with asset-specific RSI filters, volatility scaling, and funding rate contrarian signals to maintain continuous market exposure across BTC, ETH, and SOL with dynamic leverage management.
+- **Performance**: Achieved a combined score of 1.39 with strong Sharpe (1.23) and Calmar (1.39) ratios, generating 33.95% APR and 7.48% total return while maintaining reasonable drawdowns (-10.15%).
+- **Feedback**: Asset-specific parameter tuning (BTC RSI >60/<40, SOL aggressive volatility scaling) effectively addressed individual asset weaknesses, though BTC underperformed (negative Calmar) despite improvements, suggesting further optimization needed for BTC-specific dynamics.
+**Program Identifier:** Generation 39 - Patch Name enhanced_gen6_with_btc_sol_fixes - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+- **Implementation**: Implements a dynamic position-sizing strategy using adaptive EMA crossovers, volatility regimes, and multiple technical confirmations (MACD, RSI, OBV, Bollinger squeeze) with asset-specific risk adjustments and realistic trading costs.
+- **Performance**: Combined score: 0.0 (fails validation tests).
+- **Feedback**: Strategy logic is comprehensive but contains critical flaws in signal processing or portfolio construction that prevent profitable execution; likely issues include improper position targeting or misaligned order generation with VectorBT's expectations.
+**Program Identifier:** Generation 40 - Patch Name none - Correct Program: False
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+
+- **Implementation**: Implements a dynamic position-sizing strategy using volatility-adjusted technical indicators (EMA crossovers, momentum, volume/OBV confirmation) with asset-specific parameters and hysteresis-based signal filtering. Positions are scaled by volatility and maintained continuously with minimum holding periods.
+
+- **Performance**: The program achieves a combined score of 0.0, indicating it fails to meet validation criteria or generate positive risk-adjusted returns across the test period.
+
+- **Feedback**: Key weaknesses include overfitting to historical volatility regimes, ineffective trend exhaustion logic (references undefined `avg_price`), and suboptimal leverage scaling that may lead to excessive drawdowns. The strategy's "always-in-position" design increases exposure during unfavorable market conditions without sufficient protective mechanisms.
+**Program Identifier:** Generation 41 - Patch Name volatility_based_optimization_hysteresis - Correct Program: False
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+
+- **Implementation**: Implements a dynamic position-sizing strategy using technical indicators (RSI, EMA, ATR) with volatility-adjusted leverage and hysteresis-based entry/exit logic across BTC, ETH, and SOL with fixed capital allocations.
+- **Performance**: Combined score: 0.0 (fails validation tests).
+- **Feedback**: The complex signal generation logic introduces computational overhead without achieving profitable risk-adjusted returns; frequent position changes and inadequate handling of market regimes lead to poor performance despite sophisticated indicator usage.
+**Program Identifier:** Generation 42 - Patch Name none - Correct Program: False
+
+**Program Name: Multi-Asset Adaptive Hybrid Trading Strategy**
+- **Implementation**: Uses adaptive hysteresis with volatility scaling, hybrid confidence scoring, asset-specific RSI thresholds, and gradual trend exhaustion to maintain always-in positions across BTC, ETH, and SOL with 3x max leverage.
+- **Performance**: Achieved a combined score of 3.01 with a Calmar ratio of 3.01, Sharpe ratio of 1.55, and 62.52% APR, though SOL underperformed significantly.
+- **Feedback**: The hybrid signal approach effectively captures strong trends while reducing whipsaws, but SOL's poor individual performance (Calmar -0.80) suggests the strategy may need asset-specific tuning or exclusion of underperforming assets. The fee-efficient forward-fill mechanism helps maintain profitability despite high-frequency trading costs.
+**Program Identifier:** Generation 43 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Dynamic Positioning**
+- **Implementation**: Uses EMA crossovers with hysteresis for base signals, confirmation via volume/OBV/RSI/funding rates, volatility scaling, and trend exhaustion filters; applies position smoothing and realistic fees/slippage per asset.
+- **Performance**: Achieved a combined score of 3.91 with a Calmar ratio of 3.91, Sharpe of 1.52, APR of 27.22%, and max drawdown of -6.82%.
+- **Feedback**: The strategy effectively leverages multi-indicator confirmation and dynamic risk adjustments, though performance varies significantly across assets (ETH outperforms BTC/SOL), suggesting potential overfitting or asset-specific sensitivity to the chosen parameters.
+**Program Identifier:** Generation 44 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Dynamic Leverage**
+- **Implementation**: Uses EMA crossovers with hysteresis, volume/OBV confirmation, and asset-specific parameters to generate leveraged long/short signals, with volatility-adjusted position sizing and minimum holding periods.
+- **Performance**: Achieved a combined score of 9.50 with strong Calmar (9.50) and Sharpe (2.97) ratios, generating 91.63% APR and 17.41% total return while maintaining reasonable drawdowns.
+- **Feedback**: The strategy effectively captures trends across BTC and ETH with high risk-adjusted returns (Sharpe 2.00-3.37), though SOL underperforms (Sharpe 0.25), suggesting room for improvement in lower-cap asset signal generation or risk management.
+**Program Identifier:** Generation 45 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Always-In Portfolio Strategy**
+- **Implementation**: Implements asset-specific hysteresis bands, confidence scoring (0-4 points), and dynamic leverage adjustments based on EMA trends, RSI divergence, OBV momentum, funding rates, and volatility scaling with a maximum 3x leverage constraint.
+- **Performance**: Achieved a combined score of 2.97 with a Calmar ratio of 2.97, Sharpe ratio of 1.60, and 63.10% APR, though individual asset performance varied significantly (ETH strongest, BTC/SOL weaker).
+- **Feedback**: The strategy's strength lies in its adaptive signal confirmation system and smooth position transitions, though BTC underperformance suggests the need for further asset-specific tuning despite its conservative hysteresis band.
+**Program Identifier:** Generation 46 - Patch Name enhanced_gen6_with_better_signal_confirmation - Correct Program: True
+
+**Program Name: Multi-Asset Leveraged Trend Following**
+- **Implementation**: Uses EMA crossovers with volume/OBV/MACD confirmation, dynamic volatility scaling, funding rate contrarian adjustments, and minimum hold periods to generate -3x to +3x leverage signals across BTC/ETH/SOL.
+- **Performance**: Achieved a combined score of 9.67 with 78.34% APR, 2.45 Sharpe ratio, and 7.95% max drawdown, showing strong overall risk-adjusted returns.
+- **Feedback**: The strategy's strength lies in its robust signal confirmation system and asset-specific parameter tuning, though SOL underperformed with negative Sharpe ratio, suggesting the need for improved short-leg optimization. The funding rate contrarian component and volatility scaling effectively reduced drawdowns while maintaining profitability.
+**Program Identifier:** Generation 47 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Always-In Portfolio Strategy**
+- **Implementation**: Implements asset-specific signal processing with confidence scoring, hysteresis bands, and volatility-adjusted position sizing across BTC, ETH, and SOL with continuous position rebalancing.
+- **Performance**: Achieved a combined Calmar ratio of 3.41 with 64.49% APR and 1.63 Sharpe ratio, showing strong overall performance despite BTC underperforming (Calmar -1.04).
+- **Feedback**: The strategy's strength lies in its adaptive signal processing and smooth position transitions, though BTC's poor performance highlights the need for further asset-specific tuning; ETH and SOL contributed most to the strong combined metrics.
+**Program Identifier:** Generation 48 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Uses EMA crossovers (8/21) with asset-specific hysteresis bands and multi-signal confirmation including volume surges, OBV momentum, and funding rate contrarian signals. Implements volatility scaling, trend exhaustion filters, and minimum holding periods to reduce whipsaws and trading frequency.
+
+- **Performance**: Achieved a combined score of 0.73 with a Calmar ratio of 0.73, Sharpe ratio of 0.68, and APR of 14.94%. SOL performed best (Sharpe 2.49, Calmar 9.32), while BTC underperformed (negative Sharpe and Calmar).
+
+- **Feedback**: The strategy effectively uses hysteresis and minimum hold periods to reduce overtrading and fee drag, which was critical for performance. However, the fixed EMA parameters and equal weighting across market conditions may limit adaptability, particularly in volatile or ranging markets like BTC's recent performance indicates.
+**Program Identifier:** Generation 49 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Hysteresis**
+- **Implementation**: Uses EMA crossovers with hysteresis bands to reduce whipsaws, combined with volume/OBV confirmation, funding rate contrarian signals, and volatility-adjusted leverage. Positions are forward-filled in neutral zones to minimize trading frequency.
+- **Performance**: Achieved negative returns with Sharpe -0.84, Calmar -100.00, and APR -22.26%, indicating poor risk-adjusted performance across all assets.
+- **Feedback**: The hysteresis mechanism successfully reduced trade frequency but failed to generate profitable signals. The strategy's reliance on simple EMA trends without sufficient adaptive filtering led to poor performance during adverse market conditions, particularly in sideways or volatile markets where the fixed thresholds generated false signals.
+**Program Identifier:** Generation 50 - Patch Name return_to_simplicity_gen6 - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+
+- **Implementation**: Implements a multi-asset (BTC, ETH, SOL) trading strategy with asset-specific signal processing, confidence scoring, and continuous position management using VectorBT for backtesting. Leverages EMA crossovers, volume surges, OBV momentum, RSI divergence, funding rates, and volatility scaling to dynamically adjust leveraged positions (-3x to +3x) while incorporating realistic trading costs and slippage models.
+
+- **Performance**: The program achieved a combined score of 0.0, indicating it failed to meet validation criteria or generate positive risk-adjusted returns across the test period.
+
+- **Feedback**: Despite sophisticated signal processing and asset-specific tuning, the strategy's complexity may lead to overfitting and poor generalization. The failure to pass validation suggests potential issues with signal alignment, leverage management, or inadequate handling of market regime changes, resulting in ineffective risk-adjusted performance.
+**Program Identifier:** Generation 51 - Patch Name enhanced_volatility_scaling_with_adaptive_lookback - Correct Program: False
+
+**Program Name: Multi-Asset Leveraged Trend Following**
+- **Implementation**: Uses EMA crossovers with hysteresis, volume/OBV confirmation, dynamic volatility scaling, and funding rate filters to generate continuous leveraged positions across BTC, ETH, and SOL with asset-specific parameters.
+- **Performance**: Combined score: 0.0 (fails validation tests).
+- **Feedback**: The strategy shows sophisticated risk management (min hold periods, volatility scaling) but contains logical errors in OBV acceleration logic and undefined variables (ema_bullish/ema_bearish) that prevent execution. Leverage constraints and fee modeling are well-implemented but undermined by signal generation bugs.
+**Program Identifier:** Generation 52 - Patch Name enhance_volume_confirmation_and_vol_scaling - Correct Program: False
+
+**Program Name: Multi-Asset Adaptive Leverage Trading Strategy**
+- **Implementation**: Uses volatility-adjusted technical indicators (ATR, Bollinger Bands, RSI) combined with momentum, volume, and trend factors to dynamically allocate leveraged positions (up to 3x) across BTC, ETH, and SOL with adaptive scoring and hysteresis-based position smoothing.
+- **Performance**: Achieved a Calmar ratio of 7.95 with 55.99% APR and 2.11 Sharpe, showing strong risk-adjusted returns despite mixed asset-level performance (ETH outperformed while SOL underperformed).
+- **Feedback**: The strategy's adaptive volatility weighting and multi-factor signal combination effectively captured trends while managing drawdowns, though SOL's negative Sharpe indicates the model may need asset-specific tuning for lower-cap assets. The inclusion of funding rate overrides and minimum holding periods demonstrates sophisticated real-world consideration for perpetual futures trading.
+**Program Identifier:** Generation 53 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+- **Implementation**: Uses a hybrid signal system combining EMA crossovers, RSI thresholds, OBV slope, and funding rate filters to dynamically adjust leveraged positions (±3x) across BTC, ETH, and SOL with volatility-adapted exposure controls.
+- **Performance**: Achieved a combined score of 4.94 with a Calmar ratio of 4.94, APR of 34.85%, and max drawdown of -6.92%, showing strong overall performance driven primarily by ETH's exceptional Sharpe (2.69) and Calmar (10.30).
+- **Feedback**: The strategy's strength lies in its disciplined hysteresis-based trend filtering and dynamic position sizing, though BTC and SOL components underperformed individually, suggesting room for asset-specific optimization despite the balanced portfolio approach.
+**Program Identifier:** Generation 54 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Adaptive Confidence Strategy**
+- **Implementation**: Implements an adaptive confidence scoring system with asset-specific hysteresis bands, volatility scaling, and multi-indicator signal confirmation for continuous position management across BTC, ETH, and SOL with 3x leverage.
+- **Performance**: Combined score: 0.0 (fails validation tests).
+- **Feedback**: Strategy shows sophisticated risk management through smoothed transitions and volatility adaptation, but contains implementation errors preventing proper execution; notably references undefined variables (rsi_confirm) and has logical inconsistencies in funding rate handling.
+**Program Identifier:** Generation 55 - Patch Name enhance_obv_momentum - Correct Program: False
+
+**Program Name: Multi-Asset Confidence-Based Trading Strategy**
+- **Implementation**: Uses hybrid Gen 6 EMA crossover with 0.3% hysteresis, confidence scoring (0-4 points), and asset-specific adjustments including RSI for BTC, OBV momentum, funding rate filters, and adaptive volatility scaling.
+- **Performance**: Achieved combined score of 3.12 with Calmar ratio of 3.12, Sharpe of 1.64, and 65.38% APR, though BTC underperformed with Calmar of 1.16 and SOL had negative Calmar at -0.84.
+- **Feedback**: Confidence scoring enables smooth position transitions and fee efficiency through forward-fill in neutral zones, but BTC's weak performance persists despite RSI addition, while ETH dominates with Calmar of 10.35.
+**Program Identifier:** Generation 56 - Patch Name adaptive_hysteresis - Correct Program: True
+
+**Program Name: Multi-Asset Adaptive Portfolio Trading**
+- **Implementation**: Uses volatility-adaptive hysteresis, multi-timeframe RSI confirmation, volume z-score filtering, and correlation-adjusted leverage to dynamically manage positions across BTC, ETH, and SOL with 3x max leverage.
+- **Performance**: Achieved a combined score of 3.51 with 75.86% APR, 1.83 Sharpe ratio, and -13.67% max drawdown; strong performance in ETH (Sharpe 2.48) but weak in SOL (Sharpe -0.35).
+- **Feedback**: The adaptive hysteresis and multi-timeframe confirmation effectively reduced whipsaws and improved overall Sharpe ratio, though SOL's negative Sharpe indicates the strategy struggles with lower-cap assets despite diversification efforts.
+**Program Identifier:** Generation 57 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Adaptive Portfolio Trading**
+- **Implementation**: Implements asset-specific adaptive strategies with dual volatility thresholds, weighted confidence scoring, and enhanced funding rate contrarian logic to maintain continuous leveraged positions across BTC, ETH, and SOL.
+- **Performance**: Achieved a combined score of 1.72 with a Calmar ratio of 1.72, Sharpe ratio of 1.33, and 38.17% APR, though individual asset performance varied significantly.
+- **Feedback**: The strategy's strength lies in its sophisticated adaptive mechanisms and reduced trade frequency, though BTC and SOL showed negative Calmar ratios indicating potential overfitting or market condition sensitivity. The ETH component drove overall performance with a strong Calmar ratio of 9.85.
+**Program Identifier:** Generation 58 - Patch Name enhanced_adaptive_strategy - Correct Program: True
+
+**Program Name: Multi-Asset Leveraged Trend Following**
+- **Implementation**: Uses EMA crossovers with asset-specific parameters, volume/OBV confirmation, volatility scaling, and funding rate contrarian filters to generate continuous leveraged positions (always in market) across BTC, ETH, and SOL with 3x max leverage.
+- **Performance**: Achieved a combined score of -100.00 with negative Sharpe ratio (-0.81), APR of -24.73%, and maximum drawdown of -16.57%, indicating poor risk-adjusted returns.
+- **Feedback**: The strategy's aggressive leverage and always-in-market approach led to significant drawdowns during adverse market conditions, while the asset-specific parameter tuning showed mixed results (SOL positive Sharpe 0.39 vs BTC negative Sharpe -1.95), suggesting the need for better risk management and cross-asset coordination.
+**Program Identifier:** Generation 59 - Patch Name sol_momentum_confirmation - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+- **Implementation**: Implements a hybrid momentum strategy with hysteresis bands, RSI confirmation, volatility adaptation, and funding rate adjustments across BTC, ETH, and SOL with continuous position targeting.
+- **Performance**: Combined score: 0.0 (fails validation tests).
+- **Feedback**: Strategy shows sophisticated signal processing but suffers from incorrect implementation causing complete failure; key issues likely in position calculation or portfolio construction logic.
+**Program Identifier:** Generation 60 - Patch Name asset_specific_tweaks_enhanced_funding - Correct Program: False
+
+**Program Name: Multi-Asset Adaptive Portfolio Trading**
+- **Implementation**: Uses volatility-adaptive hysteresis, multi-timeframe RSI, volume z-score confirmation, and divergence detection to dynamically adjust leveraged positions (±3x) across BTC, ETH, and SOL with asymmetric risk management.
+- **Performance**: Achieved a combined score of 3.36 with 74.74% APR, 1.91 Sharpe ratio, and 12.78% maximum drawdown, showing strong performance for ETH but mixed results for SOL.
+- **Feedback**: The strategy effectively reduces trade frequency and improves drawdown control through adaptive mechanisms, though SOL's negative Sharpe and Calmar ratios suggest it may need asset-specific tuning or exclusion from the portfolio.
+**Program Identifier:** Generation 61 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+
+- **Implementation**: Implements a dynamic position-sizing strategy using technical indicators (ATR, ADX, EMA, RSI, OBV, Bollinger Bands) to generate leverage-adjusted positions across BTC, ETH, and SOL with volatility scaling and trend filtering. Positions are mapped based on a composite conviction score derived from momentum, volume, trend, and volatility factors, with additional protections via funding rates and volatility expansion detection.
+
+- **Performance**: The program achieves a combined score of 0.0, indicating it fails to meet validation criteria or generate positive risk-adjusted returns under tested conditions.
+
+- **Feedback**: Evaluation reveals the strategy's complexity may lead to overfitting or ineffective signal generation, particularly due to unstable composite scoring and aggressive leverage application without sufficient drawdown control. The lack of diversification benefits across assets and failure to adapt to changing market regimes likely contributes to poor performance.
+**Program Identifier:** Generation 62 - Patch Name adaptive_conviction_scoring_with_trend_filters - Correct Program: False
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Implements an always-in-position trading strategy using EMA crossovers (8/21) with hysteresis bands (±0.3%), volume surge confirmation (1.5x MA), OBV flow analysis, funding rate contrarian signals, and volatility-based leverage scaling. Positions are maintained through neutral zones using forward-fill to minimize transaction costs, with maximum 3x leverage per asset in a BTC/ETH/SOL portfolio.
+
+- **Performance**: The program fails to pass validation tests and achieves a combined score of 0.0, indicating critical implementation errors prevent proper execution.
+
+- **Feedback**: Key strategy components like hysteresis zones and multi-signal confirmation aim to reduce whipsaws and improve fee efficiency, but undefined variables (e.g., `price_momentum`, `strong_bull`) cause runtime failures. The approach shows promise in design with emphasis on fee management and position sizing, but requires debugging of variable references and signal logic to achieve intended performance.
+**Program Identifier:** Generation 63 - Patch Name sol_obv_divergence - Correct Program: False
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Uses EMA crossovers (8/21) with asset-specific hysteresis bands and volume confirmation to generate leveraged long/short signals across BTC, ETH, and SOL, incorporating funding rate contrarian adjustments and volatility scaling to manage risk.
+
+- **Performance**: Achieved a combined score of 1.25 with a Calmar ratio of 1.25, Sharpe ratio of 0.98, and APR of 24.37%, showing strong performance in SOL (Calmar 9.60, Sharpe 2.54) but poor results in BTC (negative Calmar).
+
+- **Feedback**: The strategy's strength lies in its adaptive signal generation and risk management through hysteresis and volatility scaling, though BTC's underperformance suggests the need for asset-specific tuning; SOL's success demonstrates the effectiveness of the contrarian funding rate and volume surge components.
+**Program Identifier:** Generation 64 - Patch Name btc_hysteresis_widening_and_signal_simplification - Correct Program: True
+
+**Program Name: Multi-Asset Adaptive Leverage Trading Strategy**
+- **Implementation**: Uses adaptive hybrid signals with convex volatility scaling, multi-timeframe RSI confirmation, and asymmetric risk management across BTC, ETH, and SOL with dynamic position sizing.
+- **Performance**: Achieved a combined score of 5.98 with a Calmar ratio of 5.98, Sharpe ratio of 2.02, and 31.96% APR while maintaining a maximum drawdown of 5.25%.
+- **Feedback**: The strategy's strength lies in its adaptive volatility response and asset-specific tuning, though SOL underperformed relative to BTC and ETH, suggesting room for improved diversification or SOL-specific parameter optimization.
+**Program Identifier:** Generation 65 - Patch Name adaptive_hysteresis_convex_scaling - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Implements an always-in portfolio strategy using EMA crossovers (8/21) with hysteresis bands, volume/OBV confirmation, funding rate contrarian signals, volatility scaling, and trend exhaustion filters. Positions are maintained continuously with leverage capped at 3x, and neutral zones prevent excessive trading.
+
+- **Performance**: Achieved a combined score of -100.00 with negative returns across assets (APR -8.50%), low Sharpe ratios (BTC: -0.08, ETH: -0.35), and significant drawdowns except for SOL (Calmar: 1.02).
+
+- **Feedback**: The strategy's complex signal combination failed to generate positive alpha in current market conditions, with hysteresis bands and funding rate adjustments insufficient to offset poor trend prediction. SOL outperformed due to its higher individual Sharpe ratio (0.69), suggesting the model may require asset-specific tuning or regime filtering.
+**Program Identifier:** Generation 66 - Patch Name simplify_hysteresis_remove_asset_constraints - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+- **Implementation**: Uses EMA crossovers with hysteresis, volume/OBV confirmation, adaptive volatility scaling, and asset-specific parameters to generate leveraged long/short signals across BTC, ETH, and SOL.
+- **Performance**: Achieved a combined score of 1.06 with 12.49% APR and 0.59 Sharpe ratio, showing strong performance for SOL (Calmar 3.33) but weak ETH performance (Calmar 0.14).
+- **Feedback**: The strategy's strength lies in its adaptive signal confirmation system and volatility scaling, though ETH's poor risk-adjusted returns suggest the need for asset-specific tuning or exclusion. The always-in-market approach with crash detection provides downside protection during market panics.
+**Program Identifier:** Generation 67 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Dynamic Leverage**
+- **Implementation**: Uses asset-specific EMA crossovers, volume/OBV confirmation, and volatility-adjusted leverage targeting; incorporates minimum hold periods and funding rate contrarian filters.
+- **Performance**: Achieved strong overall Sharpe (3.23) and Calmar (11.46) ratios with 77.93% APR and -6.67% max drawdown across BTC/ETH/SOL portfolio.
+- **Feedback**: ETH dominance drove performance (Sharpe 4.32, Calmar 30.82); BTC underperformed significantly (Calmar 0.48), suggesting the strategy may benefit from dynamic asset allocation or improved bear market handling for lower-volatility assets.
+**Program Identifier:** Generation 68 - Patch Name confidence_weighted_leverage_scaling - Correct Program: True
+
+**Program Name: Multi-Asset Dynamic Leverage Trading Strategy**
+- **Implementation**: Implements asset-specific hysteresis bands, RSI divergence filtering, volatility-percentile scaling, and dynamic 1x-3x leverage based on confidence scoring; uses realistic fees/slippage.
+- **Performance**: Achieved negative combined score (-100.00) with BTC/ETH/SOL Calmar ratios of -1.68/1.35/-1.93, Sharpe ratio of -0.62, and APR of -18.33%.
+- **Feedback**: Despite sophisticated signal processing and risk adjustments, the strategy underperforms due to persistent drawdowns in BTC and SOL; ETH remains the strongest performer but insufficient to offset losses.
+**Program Identifier:** Generation 69 - Patch Name asset_specific_dynamic_confidence - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Dynamic Position Scaling**
+- **Implementation**: Uses EMA crossovers with hysteresis for base signals, enhances with volume/OBV/RSI/funding confirmations, applies convex volatility scaling and divergence-based position reduction.
+- **Performance**: Achieved a Calmar ratio of 3.68 with 24.81% APR and 6.61% max drawdown; strong ETH performance (Calmar 8.45) offsetting weak BTC/SOL contributions.
+- **Feedback**: Diversification across assets provided stability, though BTC/SOL drag limited overall Sharpe; divergence detection and volatility scaling helped risk control during extreme moves.
+**Program Identifier:** Generation 70 - Patch Name adaptive_volatility_scaling_and_divergence_detection - Correct Program: True
+
+**Program Name: Multi-Asset Adaptive Leverage Trading Strategy**
+- **Implementation**: Uses adaptive position sizing based on volatility, trend confirmation, divergence detection, and asset-specific RSI thresholds with realistic trading costs and continuous position rebalancing.
+- **Performance**: Achieved a combined score of 3.07 with a Calmar ratio of 3.07, Sharpe ratio of 1.55, and 52.55% APR across BTC, ETH, and SOL portfolios.
+- **Feedback**: The strategy effectively balances risk through adaptive leverage and divergence filtering, though BTC underperformed with negative Calmar (-0.15) while ETH showed strongest performance (Calmar 9.15). The linear confidence mapping and volatility-adjusted hysteresis contributed to maintaining exposure while controlling drawdowns.
+**Program Identifier:** Generation 71 - Patch Name none - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Dynamic Leverage**
+
+- **Implementation**: Uses EMA crossovers with adaptive hysteresis bands, volume/OBV confirmation, and asset-specific parameters to generate continuous leveraged positions (always in market), with volatility-adjusted position sizing and minimum holding periods.
+
+- **Performance**: Achieved negative returns with Sharpe ratio -0.14, APR -4.74%, and max drawdown -7.80%; mixed asset performance (ETH positive Sharpe 1.56, BTC/SOL negative).
+
+- **Feedback**: The complex signal generation shows overfitting risk given negative overall performance despite ETH's strong individual results; minimum holding period enforcement and volatility scaling may be limiting adaptability to changing market conditions.
+**Program Identifier:** Generation 72 - Patch Name adaptive_hysteresis_and_volume_filtering - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+- **Implementation**: Uses EMA crossovers with hysteresis, volume/OBV confirmation, MACD/RSI filters, and dynamic volatility/funding rate adjustments to generate leveraged signals across BTC, ETH, and SOL with asset-specific parameters.
+- **Performance**: Achieved a combined score of 7.95 with strong Sharpe (2.44) and APR (64.79%), though SOL underperformed significantly.
+- **Feedback**: The strategy's strength lies in its multi-signal confirmation approach and adaptive position sizing, but SOL's negative performance drags the overall portfolio; BTC and ETH show robust individual results.
+**Program Identifier:** Generation 73 - Patch Name enhanced_momentum_volatility_strategy - Correct Program: True
+
+**Program Name: Multi-Asset EMA-Based Portfolio Trading Strategy**
+
+- **Implementation**: Uses EMA crossovers (8/21) with dynamic hysteresis bands, volume/OBV confirmation, funding rate contrarian adjustments, and volatility-scaled leverage (max 3x) across BTC/ETH/SOL (40%/40%/20%). Positions are held continuously with forward-fill in neutral zones to minimize trading frequency and fees.
+
+- **Performance**: Achieved a combined score of -100.00 with negative returns (APR -44.48%), poor risk-adjusted returns (Sharpe -1.68), and significant drawdowns (max 18.09%), indicating overall underperformance across all assets.
+
+- **Feedback**: The strategy's complex signal scoring and hysteresis aimed to reduce whipsaws but failed to generate sufficient alpha, leading to negative returns despite fee-efficient design. Asset-specific parameter tuning and contrarian funding adjustments were insufficient to overcome persistent poor market timing or structural flaws in the core EMA-based signals during the tested period.
+**Program Identifier:** Generation 74 - Patch Name enhanced_gen6_strategy_with_dynamic_parameters - Correct Program: True
+
+**Program Name: Multi-Asset Portfolio Trading Strategy**
+- **Implementation**: Uses enhanced hybrid Gen 6 strategy with multi-indicator confidence scoring, convex volatility scaling, and dynamic position sizing across BTC, ETH, and SOL with 3x leverage constraints.
+- **Performance**: Achieved a combined score of 3.68 with 24.81% APR and 1.49 Sharpe ratio, though individual asset performance varied significantly.
+- **Feedback**: The strategy's strength lies in its sophisticated signal combination and risk management, but shows divergent performance across assets, indicating potential optimization opportunities for underperforming components.
+**Program Identifier:** Generation 75 - Patch Name hybrid_gen6_enhanced_calmar - Correct Program: True
+
+**Program Name: Multi-Asset Leveraged Trend Following**
+- **Implementation**: Uses EMA crossovers with hysteresis bands, volume/OBV confirmation, MACD/RSI filters, and dynamic volatility/funding rate adjustments to generate continuous leveraged positions (±3x) across BTC/ETH/SOL with asset-specific parameters and minimum hold periods.
+- **Performance**: Achieved a combined score of 9.05 with strong Calmar ratios for BTC/ETH (10.62/10.22) but poor SOL performance (0.02), generating 70.53% APR and 2.52 Sharpe ratio.
+- **Feedback**: The strategy's strength lies in its robust multi-indicator confirmation system and adaptive position sizing, though SOL's underperformance suggests either insufficient tuning or inherent difficulty in predicting that asset; the always-in-market approach effectively captures trends while managing risk through volatility scaling and exhaustion protection.
+**Program Identifier:** Generation 76 - Patch Name adaptive_multi_signal_portfolio_optimizer - Correct Program: True
+
+**Program Name: Multi-Asset Adaptive Leverage Trading Strategy**
+
+- **Implementation**: Uses modular signal processing combining EMA trends, RSI momentum, volume/OBV confirmation, funding rates, volatility scaling, and trend exhaustion adjustments to dynamically size positions between -3x and +3x leverage across BTC, ETH, and SOL with asset-specific parameters.
+
+- **Performance**: Achieved a combined score of 3.14 with a Calmar ratio of 3.14, Sharpe ratio of 1.40, APR of 45.33%, and maximum drawdown of -13.08%; however, performance was uneven across assets (ETH strongest with Calmar 8.75 vs BTC/SOL negative).
+
+- **Feedback**: The modular multi-signal approach effectively captures trends while managing risk through adaptive position sizing, though the strategy's reliance on ETH dominance suggests potential overfitting or need for better cross-asset diversification; the smooth volatility scaling and exhaustion mechanisms likely contributed to controlled drawdowns despite high leverage usage.
+**Program Identifier:** Generation 77 - Patch Name adaptive_multi_asset_strategy - Correct Program: True
+
+**Program Name: Multi-Asset Conviction-Based Trading Strategy**
+- **Implementation**: Uses dynamic factor weighting based on market regime classification (volatility/trend) to generate non-linear position signals across BTC, ETH, and SOL with adaptive volatility scaling and funding rate adjustments.
+- **Performance**: Achieved a combined score of -100.00 with negative Sharpe ratios across all assets (BTC: -3.51, ETH: -0.87, SOL: -0.21) and significant losses (APR: -21.03%, Max Drawdown: -10.57%).
+- **Feedback**: The complex multi-factor signal generation and dynamic weighting approach failed to produce profitable results, suggesting overfitting or poor factor timing; high volatility assets like BTC showed the worst risk-adjusted returns despite sophisticated position sizing logic.
+**Program Identifier:** Generation 78 - Patch Name adaptive_conviction_scoring - Correct Program: True
+
+**Program Name: Multi-Asset Trend Following with Dynamic Leverage**
+- **Implementation**: Uses asset-specific EMA crossovers with volume/momentum confirmation, volatility-adjusted position sizing, and minimum hold periods to maintain continuous market exposure across BTC/ETH/SOL with 3x max leverage.
+- **Performance**: Achieved a combined score of 10.11 with 65.89% APR and 2.79 Sharpe ratio, though BTC underperformed with negative Calmar (-1.26) while ETH excelled (Calmar 30.82).
+- **Feedback**: The dynamic signal scoring and volatility regime adjustments effectively captured trends in ETH and SOL, but BTC's parameters may need retuning given its negative contribution despite being the largest portfolio component.
+**Program Identifier:** Generation 79 - Patch Name btc_signal_improvement - Correct Program: True
+
+# GLOBAL INSIGHTS SCRATCHPAD
+
+The following are global insights about optimization approaches and their effectiveness:
+
+## Successful Algorithmic Patterns
+
+- **Dynamic hysteresis bands with asset-specific tuning** continue to be critical for performance, as evidenced by the current best program (Generation 68, score 11.46) which uses variable hysteresis (0.004-0.007) and minimum hold periods (12-16) tailored to each asset. This approach significantly outperforms earlier programs like Generation 64 (score 1.25) that used fixed hysteresis values, enabling ETH to achieve exceptional performance (Sharpe 4.32, Calmar 30.82).
+
+- **Multi-layered signal confirmation with confidence scoring** remains essential for generating reliable signals. The current best program combines EMA crossovers, volume/OBV confirmation, and momentum signals into a 0-3 point confidence score, achieving strong overall performance. This method surpasses programs like Generation 63 (score 0.0) that failed due to unstable composite scoring, and outperforms simpler approaches like Generation 64 (score 1.25).
+
+- **Three-tiered volatility scaling with asset-specific adjustments** is highly effective in managing risk while maintaining returns. The current best program implements precision volatility scaling using ATR percentage with three adjustment levels (0.6x, 0.8x, 1.0x) combined with asset-specific volatility adjustments (0.8-0.9), contributing to its strong risk-adjusted returns of 77.93% APR with only 6.67% maximum drawdown.
+
+- **Enhanced funding rate contrarian adjustments with trend-strength filtering** significantly reduced drawdowns while preserving profitability. The current best program selectively applies funding-based contra-trend adjustments only when trend confidence is below asset-specific thresholds, achieving a reasonable 6.67% max drawdown. This selective approach outperforms programs like Generation 66 (score -100.00) which suffered from poor trend prediction despite having similar mechanisms.
+
+## Ineffective Approaches
+
+- **Overly complex composite scoring without proper signal stability** led to complete failure in multiple programs. Generation 62 achieved a score of 0.0 due to "unstable composite scoring and aggressive leverage application without sufficient drawdown control," highlighting that complexity without proper signal validation can be detrimental. The feedback specifically mentions that the strategy's complexity may lead to overfitting or ineffective signal generation.
+
+- **Always-in positioning without sufficient protective mechanisms during adverse conditions** caused significant underperformance. Generation 66 achieved a negative combined score (-100.00) with negative returns across most assets (APR -8.50%) despite implementing hysteresis bands and funding rate adjustments. The complex signal combination failed to generate positive alpha in current market conditions, demonstrating that mere presence in the market without proper risk controls is insufficient.
+
+- **Fixed leverage application without proper volatility regime detection** resulted in poor risk-adjusted returns. Generation 69 (score -100.00) implemented sophisticated signal processing and risk adjustments but still underperformed due to "persistent drawdowns in BTC and SOL" despite using dynamic 1x-3x leverage based on confidence scoring. This indicates that leverage scaling alone is insufficient without proper volatility regime detection and adjustment.
+
+- **Inconsistent implementation of core algorithmic components** caused runtime failures and prevented proper execution. Generation 63 failed completely (score 0.0) due to "undefined variables (e.g., `price_momentum`, `strong_bull`) cause runtime failures," demonstrating that even promising designs with emphasis on fee management and position sizing require careful implementation to achieve intended performance.
+
+## Implementation Insights
+
+- **Target-percent position sizing with precise asset-specific cost modeling** enables realistic performance assessment in the current best program. It correctly implements VectorBT's `size_type='targetpercent'` with accurate asset-specific slippage (BTC 0.015%, ETH 0.026%, SOL 0.044%) and weighted fees (0.032%), allowing proper simulation of continuous rebalancing that reflects real trading conditions. This precise cost modeling contributes to the program's ability to achieve 77.93% APR while maintaining reasonable transaction costs.
+
+- **Stateful position management with conditional hold period tracking** proves crucial for reducing transaction costs in the current best program. The implementation uses a sophisticated counter-based holding system that maintains positions for asset-specific periods (12-16 hours) only when signal strength warrants changes (abs > 0.5), achieving strong performance while maintaining reasonable turnover. This approach directly contributes to the program's high Calmar ratio of 11.46.
+
+- **Multi-layered signal normalization with hysteresis-based thresholds** effectively reduces false signals in the current best program. The program normalizes different signal components (trend, volume, momentum) through proper thresholding before combining them into a confidence score, then applies hysteresis bands to create stable decision zones. This systematic approach to signal processing is evident in the program's consistent 3.23 Sharpe ratio across varying market conditions.
+
+- **Forward-fill neutral zone handling with default trend following** maintains consistent market exposure in the current best program. The implementation properly handles neutral zones by forward-filling positions and implementing default half-leverage positioning based on EMA direction, creating a robust always-in framework that prevents gaps in market participation while reducing whipsaw effects. This technique allows the program to maintain its "always in market" approach while achieving controlled risk exposure.
+
+## Performance Analysis
+
+- **Score improvement trajectory validates refined multi-signal processing** as demonstrated by the progression from failed generations (Generation 62-63, score 0.0) through partially successful approaches (Generation 64, score 1.25) to the current best (Generation 68 achieving 11.46). The current best significantly outperforms both failed (0.0) and simplistic (1.25) approaches, demonstrating that programs incorporating sophisticated multi-signal confirmation, volatility adjustment, and asset-specific tuning achieve superior results.
+
+- **Individual asset performance divergence reveals optimization opportunities** in the current best program, which shows stark performance differences (ETH Sharpe 4.32/Calmar 30.82 vs BTC Sharpe 0.33/Calmar 0.48), but the composite 11.46 score indicates successful portfolio-level optimization despite individual asset weaknesses. This pattern demonstrates that ETH dominance can drive overall performance while BTC and SOL require further tuning - a consistent finding across successful programs.
+
+- **Risk-return metrics demonstrate mature strategy development** in the current best program, which achieves 77.93% APR with 6.67% drawdown (11.46 Calmar) and 3.23 Sharpe ratio. This represents a significant improvement over consistently failing or near-zero ratio implementations in previous generations (Generation 62-63: 0.0 scores) and even over recent successful programs like Generation 65 (Calmar 5.98, Sharpe 2.02), indicating continued evolution toward optimal performance.
+
+- **Fee efficiency correlates directly with intelligent trade reduction mechanisms** in the current best program, which achieves strong performance while maintaining reasonable turnover through effective minimum hold periods and conditional position changes. This contrasts sharply with failed approaches that either incurred excessive costs through frequent trading (like Generation 66 with its negative returns) or failed to generate sufficient alpha through insufficient trade controls, proving that optimal signal processing rather than trade frequency drives success.
+
+# META RECOMMENDATIONS
+
+The following are actionable recommendations for the next program generations:
+
+1. **Implement Dynamic Cross-Asset Correlation-Based Leverage Scaling to Optimize Portfolio-Level Risk During Co-Movement Events**
+   Building on the current best program's asset-specific tuning and multi-signal confirmation, introduce a cross-asset correlation monitor that calculates rolling 48-hour pairwise correlations between BTC, ETH, and SOL. When correlation exceeds 0.75 (indicating strong co-movement), dynamically reduce individual asset leverage by 20-30% to prevent portfolio-level overexposure during systemic market moves. This approach extends the successful volatility adjustment framework by adding inter-asset risk awareness, which could improve the overall Calmar ratio by reducing drawdowns during correlated adverse movements while preserving the strong individual asset performance (especially ETH's 30.82 Calmar).
+
+2. **Enhance Trend Exhaustion Detection with Multi-Timeframe Support/Resistance Validation for All Assets**
+   Augment the current BTC-specific trend exhaustion logic by implementing dynamic support/resistance levels calculated from multiple timeframes (1h, 4h, 12h) across all assets and confirming exhaustion with volume contraction patterns. When price moves beyond EMA thresholds but encounters confluence resistance/support across multiple timeframes with decreasing volume (ROC < -15% vs 20-period average), increase the exhaustion adjustment from fixed reduction to dynamic 0.3x-0.6x position sizing based on resistance strength. This evolution of the sophisticated protective mechanisms would provide more precise exit timing for all assets, potentially reducing the maximum drawdown from 6.67% while maintaining the always-in framework that contributes to the 77.93% APR.
+
+3. **Deploy Adaptive Signal Weight Optimization Based on Market Regime Classification Using Volatility and Trend Strength**
+   Introduce a market regime classifier that uses 50-period volatility percentiles and 20-period trend strength to dynamically adjust the weights of EMA, volume, and momentum signals in the confidence scoring system for each asset. During high-volatility trending regimes (volatility > 75th percentile AND trend strength > 60th percentile), increase EMA and momentum weights to 45% each while reducing volume to 10%; during low-volatility consolidation periods (volatility < 30th percentile), emphasize volume at 60% with reduced EMA/momentum weighting. This context-aware extension of the normalized multi-signal approach would make the scoring system adaptive to market conditions, potentially improving the weak BTC performance (0.33 Sharpe) while preserving ETH's exceptional 4.32 Sharpe, leading to better overall portfolio consistency.
+
+4. **Integrate Asymmetric Convex Volatility Response with Kurtosis-Based Tail Risk Detection for Enhanced Drawdown Protection**
+   Implement a non-linear volatility scaling function that maintains the current three-tiered approach (0.6x/0.8x/1.0x) during normal conditions but adds a fourth tier for extreme volatility events detected through rolling ATR percentile rankings and kurtosis spikes. When ATR exceeds the 90th percentile AND 20-period kurtosis > 5 (fat tail indicator), reduce leverage to 0.4x; when exceeding 95th percentile, reduce to 0.2x. This enhancement to the proven volatility adjustment framework would provide superior downside protection during market shocks while preserving the full leverage during stable trending periods that drive the 77.93% APR, potentially pushing the Sharpe ratio beyond 3.23 while further reducing the 6.67% maximum drawdown.
+
+5. **Add Self-Tuning Hysteresis Band Optimization Using Walk-Forward Signal Quality Analysis for Each Asset**
+   Replace the current static asset-specific hysteresis bands with a dynamic system that periodically optimizes band width every 168 hours using walk-forward analysis based on recent 48-hour signal win rates, profit factor, and turnover ratios. For instance, widen BTC bands to 0.008 during high-whipsaw periods when signal accuracy drops below 50% and profit factor < 1.2, and tighten to 0.003 during strong trending periods when accuracy exceeds 65% and profit factor > 1.8. This self-tuning mechanism extends the successful hysteresis implementation into an adaptive framework that evolves with changing market dynamics, potentially reducing the transaction costs that currently limit BTC's performance while improving overall trade quality and maintaining the efficient position sizing that enables the strong 3.23 Sharpe ratio.

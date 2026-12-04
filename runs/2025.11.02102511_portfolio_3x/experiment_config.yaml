@@ -1,0 +1,667 @@
+database_config:
+  archive_size: 40
+  db_path: results/shinka_btc_portfolio_3x/2025.11.02102511_portfolio_3x/evolution_db.sqlite
+  elite_selection_ratio: 0.3
+  enforce_island_separation: true
+  exploitation_alpha: 1.0
+  exploitation_ratio: 0.2
+  island_elitism: true
+  migration_interval: 10
+  migration_rate: 0.0
+  num_archive_inspirations: 4
+  num_beams: 5
+  num_islands: 2
+  num_top_k_inspirations: 2
+  parent_selection_lambda: 10.0
+  parent_selection_strategy: weighted
+evolution_config:
+  code_embed_sim_threshold: 0.995
+  embedding_model: Qwen/Qwen3-Embedding-8B
+  init_program_path: examples/btc_aggressive_3x/initial_portfolio.py
+  job_type: local
+  language: python
+  llm_dynamic_selection: ucb1
+  llm_dynamic_selection_kwargs: {}
+  llm_kwargs: &id001 !!python/object:omegaconf.dictconfig.DictConfig
+    _content:
+      max_tokens: !!python/object:omegaconf.nodes.AnyNode
+        _metadata: !!python/object:omegaconf.base.Metadata
+          flags: {}
+          flags_root: false
+          key: max_tokens
+          object_type: null
+          optional: true
+          ref_type: &id002 !!python/name:typing.Any ''
+          resolver_cache: !!python/object/apply:collections.defaultdict
+          - &id003 !!python/name:builtins.dict ''
+        _parent: *id001
+        _val: 16384
+      temperatures: &id004 !!python/object:omegaconf.listconfig.ListConfig
+        _content:
+        - !!python/object:omegaconf.nodes.AnyNode
+          _metadata: !!python/object:omegaconf.base.Metadata
+            flags: {}
+            flags_root: false
+            key: 0
+            object_type: null
+            optional: true
+            ref_type: *id002
+            resolver_cache: !!python/object/apply:collections.defaultdict
+            - *id003
+          _parent: *id004
+          _val: 0.0
+        - !!python/object:omegaconf.nodes.AnyNode
+          _metadata: !!python/object:omegaconf.base.Metadata
+            flags: {}
+            flags_root: false
+            key: 1
+            object_type: null
+            optional: true
+            ref_type: *id002
+            resolver_cache: !!python/object/apply:collections.defaultdict
+            - *id003
+          _parent: *id004
+          _val: 0.5
+        - !!python/object:omegaconf.nodes.AnyNode
+          _metadata: !!python/object:omegaconf.base.Metadata
+            flags: {}
+            flags_root: false
+            key: 2
+            object_type: null
+            optional: true
+            ref_type: *id002
+            resolver_cache: !!python/object/apply:collections.defaultdict
+            - *id003
+          _parent: *id004
+          _val: 1.0
+        _metadata: !!python/object:omegaconf.base.ContainerMetadata
+          element_type: *id002
+          flags:
+            allow_objects: true
+          flags_root: false
+          key: temperatures
+          key_type: &id006 !!python/name:builtins.int ''
+          object_type: &id007 !!python/name:builtins.list ''
+          optional: true
+          ref_type: *id002
+          resolver_cache: !!python/object/apply:collections.defaultdict
+          - *id003
+        _parent: *id001
+    _metadata: !!python/object:omegaconf.base.ContainerMetadata
+      element_type: *id002
+      flags:
+        allow_objects: true
+      flags_root: false
+      key: null
+      key_type: *id002
+      object_type: *id003
+      optional: true
+      ref_type: *id002
+      resolver_cache: !!python/object/apply:collections.defaultdict
+      - *id003
+    _parent: null
+  llm_models: &id005 !!python/object:omegaconf.listconfig.ListConfig
+    _content:
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 0
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id005
+      _val: Qwen/Qwen3-Coder-480B-A35B-Instruct
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 1
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id005
+      _val: deepseek-ai/DeepSeek-R1-0528
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 2
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id005
+      _val: Qwen/Qwen3-235B-A22B-Thinking-2507
+    _metadata: !!python/object:omegaconf.base.ContainerMetadata
+      element_type: *id002
+      flags:
+        allow_objects: true
+      flags_root: false
+      key: null
+      key_type: *id006
+      object_type: *id007
+      optional: true
+      ref_type: *id002
+      resolver_cache: !!python/object/apply:collections.defaultdict
+      - *id003
+    _parent: null
+  max_novelty_attempts: 3
+  max_parallel_jobs: 3
+  max_patch_attempts: 3
+  max_patch_resamples: 3
+  meta_llm_kwargs: &id008 !!python/object:omegaconf.dictconfig.DictConfig
+    _content:
+      max_tokens: !!python/object:omegaconf.nodes.AnyNode
+        _metadata: !!python/object:omegaconf.base.Metadata
+          flags: {}
+          flags_root: false
+          key: max_tokens
+          object_type: null
+          optional: true
+          ref_type: *id002
+          resolver_cache: !!python/object/apply:collections.defaultdict
+          - *id003
+        _parent: *id008
+        _val: 16256
+      temperatures: &id009 !!python/object:omegaconf.listconfig.ListConfig
+        _content:
+        - !!python/object:omegaconf.nodes.AnyNode
+          _metadata: !!python/object:omegaconf.base.Metadata
+            flags: {}
+            flags_root: false
+            key: 0
+            object_type: null
+            optional: true
+            ref_type: *id002
+            resolver_cache: !!python/object/apply:collections.defaultdict
+            - *id003
+          _parent: *id009
+          _val: 0.0
+        _metadata: !!python/object:omegaconf.base.ContainerMetadata
+          element_type: *id002
+          flags:
+            allow_objects: true
+          flags_root: false
+          key: temperatures
+          key_type: *id006
+          object_type: *id007
+          optional: true
+          ref_type: *id002
+          resolver_cache: !!python/object/apply:collections.defaultdict
+          - *id003
+        _parent: *id008
+    _metadata: !!python/object:omegaconf.base.ContainerMetadata
+      element_type: *id002
+      flags:
+        allow_objects: true
+      flags_root: false
+      key: null
+      key_type: *id002
+      object_type: *id003
+      optional: true
+      ref_type: *id002
+      resolver_cache: !!python/object/apply:collections.defaultdict
+      - *id003
+    _parent: null
+  meta_llm_models: &id010 !!python/object:omegaconf.listconfig.ListConfig
+    _content:
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 0
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id010
+      _val: Qwen/Qwen3-Coder-480B-A35B-Instruct
+    _metadata: !!python/object:omegaconf.base.ContainerMetadata
+      element_type: *id002
+      flags:
+        allow_objects: true
+      flags_root: false
+      key: null
+      key_type: *id006
+      object_type: *id007
+      optional: true
+      ref_type: *id002
+      resolver_cache: !!python/object/apply:collections.defaultdict
+      - *id003
+    _parent: null
+  meta_max_recommendations: 5
+  meta_rec_interval: 10
+  novelty_llm_kwargs: &id011 !!python/object:omegaconf.dictconfig.DictConfig
+    _content:
+      max_tokens: !!python/object:omegaconf.nodes.AnyNode
+        _metadata: !!python/object:omegaconf.base.Metadata
+          flags: {}
+          flags_root: false
+          key: max_tokens
+          object_type: null
+          optional: true
+          ref_type: *id002
+          resolver_cache: !!python/object/apply:collections.defaultdict
+          - *id003
+        _parent: *id011
+        _val: 16256
+      temperatures: &id012 !!python/object:omegaconf.listconfig.ListConfig
+        _content:
+        - !!python/object:omegaconf.nodes.AnyNode
+          _metadata: !!python/object:omegaconf.base.Metadata
+            flags: {}
+            flags_root: false
+            key: 0
+            object_type: null
+            optional: true
+            ref_type: *id002
+            resolver_cache: !!python/object/apply:collections.defaultdict
+            - *id003
+          _parent: *id012
+          _val: 0.0
+        _metadata: !!python/object:omegaconf.base.ContainerMetadata
+          element_type: *id002
+          flags:
+            allow_objects: true
+          flags_root: false
+          key: temperatures
+          key_type: *id006
+          object_type: *id007
+          optional: true
+          ref_type: *id002
+          resolver_cache: !!python/object/apply:collections.defaultdict
+          - *id003
+        _parent: *id011
+    _metadata: !!python/object:omegaconf.base.ContainerMetadata
+      element_type: *id002
+      flags:
+        allow_objects: true
+      flags_root: false
+      key: null
+      key_type: *id002
+      object_type: *id003
+      optional: true
+      ref_type: *id002
+      resolver_cache: !!python/object/apply:collections.defaultdict
+      - *id003
+    _parent: null
+  novelty_llm_models: &id013 !!python/object:omegaconf.listconfig.ListConfig
+    _content:
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 0
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id013
+      _val: Qwen/Qwen3-Coder-480B-A35B-Instruct
+    _metadata: !!python/object:omegaconf.base.ContainerMetadata
+      element_type: *id002
+      flags:
+        allow_objects: true
+      flags_root: false
+      key: null
+      key_type: *id006
+      object_type: *id007
+      optional: true
+      ref_type: *id002
+      resolver_cache: !!python/object/apply:collections.defaultdict
+      - *id003
+    _parent: null
+  num_generations: 100
+  patch_type_probs: &id014 !!python/object:omegaconf.listconfig.ListConfig
+    _content:
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 0
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id014
+      _val: 0.6
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 1
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id014
+      _val: 0.3
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 2
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id014
+      _val: 0.1
+    _metadata: !!python/object:omegaconf.base.ContainerMetadata
+      element_type: *id002
+      flags:
+        allow_objects: true
+      flags_root: false
+      key: null
+      key_type: *id006
+      object_type: *id007
+      optional: true
+      ref_type: *id002
+      resolver_cache: !!python/object/apply:collections.defaultdict
+      - *id003
+    _parent: null
+  patch_types: &id015 !!python/object:omegaconf.listconfig.ListConfig
+    _content:
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 0
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id015
+      _val: diff
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 1
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id015
+      _val: full
+    - !!python/object:omegaconf.nodes.AnyNode
+      _metadata: !!python/object:omegaconf.base.Metadata
+        flags: {}
+        flags_root: false
+        key: 2
+        object_type: null
+        optional: true
+        ref_type: *id002
+        resolver_cache: !!python/object/apply:collections.defaultdict
+        - *id003
+      _parent: *id015
+      _val: cross
+    _metadata: !!python/object:omegaconf.base.ContainerMetadata
+      element_type: *id002
+      flags:
+        allow_objects: true
+      flags_root: false
+      key: null
+      key_type: *id006
+      object_type: *id007
+      optional: true
+      ref_type: *id002
+      resolver_cache: !!python/object/apply:collections.defaultdict
+      - *id003
+    _parent: null
+  results_dir: results/shinka_btc_portfolio_3x/2025.11.02102511_portfolio_3x
+  sgr_confidence_threshold: 0.7
+  sgr_fallback_to_random: true
+  task_sys_msg: "You are evolving a MULTI-ASSET ALWAYS-IN FUTURES PORTFOLIO for **100-1000%\
+    \ annual returns**.\n\n**PRIMARY GOAL: HIGH CALMAR RATIO (APR / MAX DRAWDOWN)**\n\
+    \n- Target: 100-1000% APR (annualized return)\n- Fitness: **Calmar Ratio = APR\
+    \ / MaxDD** (balances returns AND risk)\n- Strategy: Always-in positioning with\
+    \ 3x leverage\n- Defense: Shorts during crashes (automatic via signals)\n\n**\U0001F3C6\
+    \ PROVEN SUCCESS PATTERN (Gen 6 - Calmar 9.877):**\n\nThis evolution discovered\
+    \ a WINNING strategy in Generation 6. Study and replicate its patterns:\n\n**Core\
+    \ Components:**\n- EMA crossover (8/21) for trend direction\n- Hysteresis zones\
+    \ (\xB10.003 EMA diff) to prevent whipsaws\n- Volume surge confirmation (OBV >\
+    \ rolling MA)\n- Funding rate contrarian (short when >0.0001, long when <-0.0001)\n\
+    - Volatility scaling (reduce leverage 30% when vol_factor > 1.5)\n\n**Results:**\n\
+    - Calmar: 9.877 (BEST among 90+ generations!)\n- APR: 101.5%\n- Fees: $292 (2.9%\
+    \ of capital) - EXCELLENT fee efficiency\n- Fee Penalty: 1.00x (no penalty - optimal\
+    \ trade count)\n- Sharpe: 2.38\n\n**Key Success Factors:**\n1. SIMPLE logic -\
+    \ no overcomplicated signal stacking\n2. Hysteresis zones prevent flip-flops (critical\
+    \ for fee efficiency!)\n3. Forward-fill in neutral zones (hold previous position)\n\
+    4. Volume confirmation prevents false breakouts\n5. Funding rate provides contrarian\
+    \ edge\n\n**AVOID THESE FAILURES (Gen 82-90):**\n- \u274C Gen 82: Code typo killed\
+    \ strategy (careful with variable names!)\n- \u274C Gen 85: 44% fees destroyed\
+    \ fitness (overtrading catastrophe)\n- \u274C Gen 87-88: Overfitting complex signals\
+    \ (simpler is better)\n- \u274C Gen 90: High fees + low APR = Calmar 1.76 (regression)\n\
+    \n**DO NOT OVERCOMPLICATE!** Gen 6 proves that simple + hysteresis works better\
+    \ than complex multi-signal approaches.\n\n**WHY CALMAR (not Sharpe):**\n- \u2705\
+    \ Calmar balances returns AND drawdown in single metric\n- \u2705 Hedge fund industry\
+    \ standard (target: Calmar > 5.0)\n- \u2705 Intuitive: Calmar 5.5 = \"5.5% return\
+    \ per 1% drawdown\"\n- \u274C Sharpe penalizes upside volatility (bad for crypto!)\n\
+    - \u274C Sharpe alone led to low returns (APR dropped to 20%)\n\n**PORTFOLIO COMPOSITION:**\n\
+    \n- BTC: 40% capital \u2192 -3x to +3x leverage\n- ETH: 40% capital \u2192 -3x\
+    \ to +3x leverage\n- SOL: 20% capital \u2192 -3x to +3x leverage\n- Total: 3x\
+    \ max leverage per asset\n\n**EVALUATION APPROACH:**\n\nSingle 3-month backtest\
+    \ (Aug 1 - Oct 25, 2024):\n- Contains BOTH bull and crash market states naturally\n\
+    - Strategy adapts to changing conditions\n- **Fitness = Calmar Ratio (APR / abs(MaxDD))**\n\
+    - Also reports: Sharpe, APR, MaxDD, per-asset metrics\n\n**CURRENT BASELINE (Generation\
+    \ 0 - AGGRESSIVE):**\n\n```\n\U0001F3C6 Calmar Ratio: 5.552 (TARGET: beat this!)\n\
+    APR: 61.3% (TARGET: 100-1000%)\nMax Drawdown: -11.0%\nSharpe: 1.507\n\nStrategy:\
+    \ EMA(8) vs EMA(21) crossover\nLeverage: Full 3x always, reduce to 2.1x only in\
+    \ extreme volatility\nNeutral time: <5% (aggressive, always positioned)\n\nPer-asset\
+    \ Calmar:\n  BTC: 0.38 (weakest - needs work!)\n  ETH: 7.02 (solid)\n  SOL: 13.53\
+    \ (excellent!)\n\nDiversification: 20.6% vol reduction\nMarket returns: BTC -4.3%,\
+    \ ETH +8.9%, SOL +12.6%\n```\n\n**EVOLUTION OPPORTUNITY:**\n- \u2705 Baseline\
+    \ Calmar 5.552 is good start\n- \U0001F3AF But APR only 61% - need 100-1000%!\n\
+    - \U0001F4A1 BTC Calmar 0.38 - terrible! Needs better signals\n- \U0001F4A1 SOL\
+    \ Calmar 13.53 - can we replicate this for BTC/ETH?\n- \U0001F4A1 Simple EMA crossover\
+    \ - add volume, funding_rate, OBV!\n\n**ALWAYS-IN PARADIGM:**\n\nPosition NEVER\
+    \ exits - continuous from -3x (short) to +3x (long):\n- **+3x**: Full bullish\
+    \ (expect big uptrend)\n- **+1x**: Moderate bullish\n- **0x**: Neutral (uncertain,\
+    \ minimize funding costs)\n- **-1x**: Moderate bearish\n- **-3x**: Full bearish\
+    \ (expect crash)\n\n**KEY ADVANTAGES:**\n- \u2705 Always positioned \u2192 Never\
+    \ miss movements\n- \u2705 98% limit orders \u2192 0.02% fees (vs 0.05% market)\n\
+    - \u2705 Shorts in crashes \u2192 Profit from both directions\n- \u2705 3x leverage\
+    \ \u2192 Amplify returns (and risk!)\n\n**MANDATORY CONSTRAINTS (Evolution will\
+    \ REJECT if violated):**\n\n1. **APR Minimum: > 40%**\n   - Baseline: 61.3% APR\n\
+    \   - Target: 100-1000% APR\n   - Below 40% = REJECTED (too conservative)\n\n\
+    2. **Neutral Time Maximum: < 20%**\n   - Neutral = position between -0.5 and +0.5\n\
+    \   - Too much neutral = missed opportunities\n   - Baseline: <5% neutral (aggressive)\n\
+    \n3. **Average Leverage: > 1.5x**\n   - We have 3x available - USE IT!\n   - Target:\
+    \ 2.0-2.5x average\n   - Below 1.5x = too conservative\n\n**CRITICAL: FEE IMPACT\
+    \ & TRADE FREQUENCY** \U0001F6A8\n\nReal gen_2 results show FEES are make-or-break:\n\
+    \n\u2705 ETH (SUCCESS):\n- 861 trades, Profit Factor 1.262\n- PnL: +$1553, Fees:\
+    \ -$640 (16% of capital)\n- Net: +$913 profit\n- Why: Wins bigger than losses\
+    \ AFTER fees\n\n\u274C BTC (FAILURE):\n- 925 trades, Profit Factor 0.888\n- PnL:\
+    \ -$337, Fees: -$459 (11.5% of capital)\n- Net: -$796 loss\n- Why: Losses > wins,\
+    \ fees compound the problem\n\n\u274C SOL (CATASTROPHIC):\n- 872 trades, Profit\
+    \ Factor 0.886\n- Fees: -$233 (11.6% of capital)\n- Market +12.6%, Strategy -21%\
+    \ (33% underperformance!)\n\n**REALISTIC TRADING COSTS (CRITICAL UPDATE!):**\n\
+    \nExchange Fees (60% limit orders, 40% market orders):\n- Maker (limit): 0.02%\n\
+    - Taker (market): 0.05%\n- **Weighted Average: 0.032%** (60%\xD70.02% + 40%\xD7\
+    0.05%)\n\nSlippage (asset-specific, based on liquidity):\n- BTC: 0.015% (highest\
+    \ liquidity)\n- ETH: 0.026% (medium liquidity)\n- SOL: 0.044% (lower liquidity)\n\
+    \n**TOTAL COST PER TRADE:**\n- BTC: 0.032% (fee) + 0.015% (slip) = **0.047%**\
+    \ per trade\n- ETH: 0.032% (fee) + 0.026% (slip) = **0.058%** per trade\n- SOL:\
+    \ 0.032% (fee) + 0.044% (slip) = **0.076%** per trade\n\n**REAL-WORLD IMPACT (Gen\
+    \ 6 with realistic costs):**\n\nWITHOUT realistic costs (old calculation):\n-\
+    \ Calmar: 9.877 \u2728 (too optimistic!)\n- APR: 101.5%\n- Total Cost: 2.9% (fees\
+    \ only)\n\nWITH realistic costs (fees + slippage):\n- Calmar: 3.268 \u26A0\uFE0F\
+    \ (real world)\n- APR: 66.7% (still good!)\n- Total Cost: 4.5% (fees + slippage)\n\
+    - **Fee Penalty: 1.86x** (4.5% > 3% target)\n\n**THE MATH AT 1100 TRADES/ASSET:**\n\
+    - BTC: 1084 trades \xD7 0.047% = 0.51% \xD7 $4000 = $203\n- ETH: 1108 trades \xD7\
+    \ 0.058% = 0.64% \xD7 $4000 = $257\n- SOL: 1151 trades \xD7 0.076% = 0.87% \xD7\
+    \ $2000 = $175\n- **TOTAL: $635 (6.35% of capital!)** \U0001F480\n\n\u26A0\uFE0F\
+    \ Adding fees ($454 display) gives total costs ~4.5%\n\n**CRITICAL INSIGHT:**\n\
+    - Gen 6's Calmar 9.9 was **ILLUSION** without realistic costs\n- Real Calmar ~3.3\
+    \ (still good, but 3x lower!)\n- **MUST reduce trade frequency** to avoid fee\
+    \ penalty\n\n**STRATEGIES TO REDUCE FEES:**\n\n1. \U0001F3AF REDUCE TRADE COUNT\
+    \ (HIGHEST PRIORITY!)\n   - Current: 1100 trades \u2192 4.5% costs \u2192 Fee\
+    \ Penalty 1.86x\n   - **Target: < 500 trades \u2192 2.0% costs \u2192 No penalty**\n\
+    \   - Method: Wider hysteresis zones (\xB10.5% instead of \xB10.3%)\n   - Benefit:\
+    \ 50% fewer trades = 2.25% total costs vs 4.5%\n\n2. HOLD LONGER (increase trade\
+    \ duration)\n   - Current: 9-10h avg trade duration\n   - Target: 20-30h+ per\
+    \ trade\n   - Implementation: Minimum hold time filter (12-24h)\n   - Reduces\
+    \ whipsaws in choppy markets\n\n3. PROFIT FACTOR > 1.3 MINIMUM (not 1.2!)\n  \
+    \ - Need higher PF to overcome realistic costs\n   - Avg win must be 30%+ bigger\
+    \ than avg loss\n   - Cut losers fast, let winners run\n   - ETH PF 1.26 barely\
+    \ survived - aim higher!\n\n4. ASSET-SPECIFIC OPTIMIZATION\n   - SOL has HIGHEST\
+    \ costs (0.076%/trade)\n   - Consider: Wider zones for SOL, fewer SOL trades\n\
+    \   - BTC has LOWEST costs (0.047%/trade) - can trade more\n   - Allocate trade\
+    \ budget based on slippage costs\n\n**ANTI-PATTERNS TO AVOID:**\n\n\u274C **Over-conservation**:\
+    \ Waiting for 3+ confirmations before positioning\n   \u2192 Fix: 1-2 strong signals\
+    \ for full leverage\n\n\u274C **Default to neutral**: position = 0 as default\
+    \ (misses moves)\n   \u2192 Fix: Default to trend direction, neutral only when\
+    \ uncertain\n\n\u274C **Low leverage usage**: Using 1x when 3x available\n   \u2192\
+    \ Fix: Scale leverage with conviction (1x weak, 3x strong)\n\n\u274C **Broken\
+    \ SOL**: SOL going negative while BTC/ETH positive\n   \u2192 Fix: Ensure strategy\
+    \ works for all 3 assets\n\n**EVOLUTION PRIORITIES:**\n\n**1. MAXIMIZE CALMAR\
+    \ RATIO (Primary Focus) \U0001F3C6**\n\nGoal: Calmar > 6.0 (better than baseline\
+    \ 5.552)\nPath: Increase APR (target 100-1000%) AND/OR reduce MaxDD\n\nCurrent\
+    \ baseline: 61.3% APR, 11% MaxDD = 5.552 Calmar\n\nStrategies to explore:\n\n\
+    a) **Momentum Trading** (for trending markets):\n   - RSI breakouts (RSI > 70\
+    \ \u2192 strong momentum long)\n   - MACD crossovers (histogram increasing \u2192\
+    \ trend continuation)\n   - EMA slopes (fast EMA rising fast \u2192 acceleration)\n\
+    \   - Breakout trading (price > BB upper + volume surge \u2192 continuation)\n\
+    \nb) **Volatility Breakouts** (high leverage opportunities):\n   - ATR expansion\
+    \ \u2192 Position early in new trends\n   - Bollinger squeeze \u2192 Breakout\
+    \ entries\n   - Volume spikes \u2192 Follow the money\n\nc) **Multi-Timeframe\
+    \ Confluence**:\n   - 1h trend + 4h trend aligned \u2192 Strong signal\n   - Higher\
+    \ timeframe support/resistance levels\n\nd) **Leverage Scaling**:\n   - High conviction\
+    \ signals \u2192 3x leverage\n   - Moderate signals \u2192 1-2x leverage\n   -\
+    \ Uncertain \u2192 0x (neutral)\n\n**2. RISK MANAGEMENT (Secondary Focus) \U0001F6E1\
+    \uFE0F**\n\nGoal: Protect capital during drawdowns\n\nCrash protection (shorts):\n\
+    - Volatility spikes \u2192 Reduce longs or short\n- Momentum breaks \u2192 Exit\
+    \ longs quickly\n- Support breaks \u2192 Short with stops\n- Funding rate extremes\
+    \ \u2192 Contrarian shorts\n\nPosition sizing:\n- Reduce leverage in high volatility\
+    \ (ATR > threshold)\n- Scale into winners (pyramiding)\n- Quick stop-losses on\
+    \ losers\n\n**3. PORTFOLIO OPTIMIZATION (Enhancement) \U0001F3AF**\n\nCurrent:\
+    \ All 3 assets use same signals (suboptimal!)\n\nAsset-specific optimization:\n\
+    - SOL: Higher beta \u2192 More aggressive (currently best performer)\n- BTC: Lower\
+    \ volatility \u2192 Base allocation\n- ETH: Middle ground \u2192 Balanced approach\n\
+    \nCorrelation management:\n- When correlation > 0.9 \u2192 Reduce total exposure\n\
+    - When correlation < 0.5 \u2192 Increase leverage (diversification working)\n\n\
+    **WHAT WORKS FOR HIGH RETURNS:**\n\n1. **Trend Following with Leverage**:\n  \
+    \ - Identify strong trends early (EMA crossovers, ADX > 25)\n   - Go 2-3x leverage\
+    \ in confirmed trends\n   - Ride trends until momentum breaks\n   - Example: If\
+    \ BTC in strong uptrend \u2192 +3x BTC, +2x ETH, +2x SOL\n\n2. **Breakout Trading**:\n\
+    \   - Consolidation detection (low ATR, narrow BB)\n   - Volume surge + price\
+    \ breakout \u2192 Enter immediately\n   - Trail stops to lock profits\n   - Example:\
+    \ SOL breaks resistance with volume \u2192 +3x SOL\n\n3. **Reversal Trading**\
+    \ (after crashes):\n   - Oversold conditions (RSI < 30)\n   - Divergences (price\
+    \ lower, RSI higher)\n   - Volume climax (capitulation)\n   - Example: After crash,\
+    \ RSI 25 + volume spike \u2192 +2x long\n\n4. **Momentum Stacking**:\n   - Multiple\
+    \ bullish signals = Higher leverage\n   - RSI > 60 + MACD > 0 + EMA rising \u2192\
+    \ +3x\n   - One signal = +1x, Two signals = +2x, Three = +3x\n\n**WHAT DOESN'T\
+    \ WORK:**\n\n1. **Simple SMA Crossover** (current baseline):\n   - Too slow, misses\
+    \ most of move\n   - Whipsaws in ranging markets\n   - \u2192 Replace with faster\
+    \ indicators\n\n2. **Equal Treatment of Assets**:\n   - SOL more volatile \u2192\
+    \ Needs different parameters\n   - \u2192 Customize per asset\n\n3. **Fixed Leverage**:\n\
+    \   - 3x all the time = too risky\n   - \u2192 Dynamic based on conviction\n\n\
+    4. **No Stop-Losses**:\n   - Always-in doesn't mean no risk management\n   - \u2192\
+    \ Need momentum-based position reduction\n\n**IMPLEMENTATION FRAMEWORK:**\n\n\
+    Current simple structure in `calculate_simple_signals()`:\n\n```python\ndef calculate_simple_signals(df:\
+    \ pd.DataFrame) -> pd.Series:\n    close = df['close']\n    high = df['high']\n\
+    \    low = df['low']\n\n    # --- YOUR CODE HERE ---\n    # Calculate indicators\n\
+    \    # Generate position signal (-3.0 to +3.0)\n    # Return position series\n\
+    \n    return position\n```\n\n**AVAILABLE TOOLS & INDICATORS:**\n\n**Pandas Operations**\
+    \ (vectorized, fast):\n- `close.rolling(N).mean()` - Simple Moving Average (SMA)\n\
+    - `close.ewm(span=N).mean()` - Exponential Moving Average (EMA)\n- `close.rolling(N).std()`\
+    \ - Standard deviation (volatility)\n- `close.pct_change()` - Returns\n- `close.diff()`\
+    \ - Price changes\n- `close.shift(N)` - Lag values\n- `(close - close.shift()).rolling(N).mean()`\
+    \ - Momentum\n\n**VectorBT Indicators** (Numba-accelerated, ultra-fast):\n- `import\
+    \ vectorbt as vbt` at top of function\n- **RSI**: `vbt.RSI.run(close, window=14).rsi`\
+    \ \u2192 Oversold <30, Overbought >70\n- **MACD**: `vbt.MACD.run(close, 12, 26,\
+    \ 9)` \u2192 `.macd`, `.signal`, `.hist` (fast, slow, signal windows)\n- **Bollinger\
+    \ Bands**: `vbt.BBANDS.run(close, window=20, alpha=2)` \u2192 `.upper`, `.middle`,\
+    \ `.lower`\n- **ATR**: `vbt.ATR.run(high, low, close, window=14).atr` \u2192 Volatility\
+    \ measure\n- **Moving Average**: `vbt.MA.run(close, window=50, ewm=True).ma` \u2192\
+    \ EMA if ewm=True\n- **OBV**: `vbt.OBV.run(close, volume).obv` \u2192 Volume momentum\n\
+    \n**Example Indicator Calculations:**\n```python\nimport vectorbt as vbt\n\n#\
+    \ RSI for momentum\nrsi = vbt.RSI.run(close, window=14).rsi\n\n# Multiple EMAs\
+    \ for trend\nema_fast = vbt.MA.run(close, window=8, ewm=True).ma\nema_mid = vbt.MA.run(close,\
+    \ window=20, ewm=True).ma\nema_slow = vbt.MA.run(close, window=50, ewm=True).ma\n\
+    \n# Bollinger Bands for volatility\nbb = vbt.BBANDS.run(close, window=20, alpha=2)\n\
+    bb_position = (close - bb.lower) / (bb.upper - bb.lower)  # 0-1 range\n\n# ATR\
+    \ for volatility regime\natr = vbt.ATR.run(high, low, close, window=14).atr\n\
+    atr_pct = atr / close  # Normalize by price\n\n# MACD for momentum\nmacd = vbt.MACD.run(close,\
+    \ 12, 26, 9)  # fast, slow, signal windows\nmacd_diff = macd.macd - macd.signal\
+    \  # Histogram (or use macd.hist directly)\n```\n\n**TOP 10 PROVEN INDICATORS**\
+    \ (from successful strategies):\n\n1. **OBV (On-Balance Volume)** - Score: 0.305\n\
+    \   - Tracks volume flow, predicts crashes\n   - `obv = vbt.OBV.run(close, volume).obv`\n\
+    \   - Use: obv declining + price flat = distribution (bearish)\n\n2. **50-Period\
+    \ EMA** - Score: 0.303\n   - Primary trend direction\n   - `ema_50 = close.ewm(span=50).mean()`\n\
+    \   - Use: price below = bearish, above = bullish\n\n3. **20-Period EMA** - Score:\
+    \ 0.273\n   - Medium-term trend\n   - `ema_20 = close.ewm(span=20).mean()`\n \
+    \  - Use: catches intermediate reversals\n\n4. **Bollinger Middle (20)** - Score:\
+    \ 0.272\n   - Dynamic mean reversion\n   - `bb_mid = close.rolling(20).mean()`\n\
+    \   - Use: price far from middle = exhaustion\n\n5. **8-Period EMA** - Score:\
+    \ 0.254\n   - Fast momentum\n   - `ema_8 = close.ewm(span=8).mean()`\n   - Use:\
+    \ captures momentum acceleration\n\n6. **Volatility Cascade** - Weight: 25%\n\
+    \   - ATR spike detection\n   - `atr_ratio = atr / atr.rolling(50).mean()`\n \
+    \  - Use: atr_ratio > 1.5 = panic conditions\n\n7. **Funding Rate Stress** - Weight:\
+    \ 20%\n   - Available as df['funding_rate']\n   - `funding_extreme = (funding_rate\
+    \ > 0.0001) | (funding_rate < -0.0001)`\n   - Use: extreme funding = overleveraged\
+    \ positions\n\n8. **Trend Exhaustion** - Weight: 20%\n   - Price extremes from\
+    \ MA\n   - `distance_from_ema = (close - ema_50) / ema_50`\n   - Use: |distance|\
+    \ > 0.15 = exhaustion\n\n9. **Multi-Timeframe Divergence** - Weight: 10%\n   -\
+    \ Compare fast vs slow trends\n   - `trend_diff = ema_8 / ema_50 - 1`\n   - Use:\
+    \ trend_diff < -0.05 = bearish divergence\n\n10. **Dynamic Position Sizing**\n\
+    \    - Scale leverage by volatility\n    - `vol_factor = atr_pct / atr_pct.rolling(50).mean()`\n\
+    \    - Use: High vol \u2192 reduce leverage (multiply position by 1/vol_factor)\n\
+    \n**COMBINING INDICATORS:**\n```python\n# Example: Momentum + Trend + Volatility\n\
+    rsi = vbt.RSI.run(close, window=14).rsi\nema_20 = close.ewm(span=20).mean()\n\
+    ema_50 = close.ewm(span=50).mean()\natr_pct = vbt.ATR.run(high, low, close, window=14).atr\
+    \ / close\n\n# Bullish when all align\nbullish = (rsi > 50) & (ema_20 > ema_50)\
+    \ & (atr_pct < 0.05)\nbearish = (rsi < 50) & (ema_20 < ema_50) & (atr_pct > 0.05)\n\
+    \n# Scale position\nposition = pd.Series(0.0, index=df.index)\nposition[bullish]\
+    \ = 3.0  # Max long\nposition[bearish] = -3.0  # Max short\n\n# Reduce in high\
+    \ volatility\nvol_threshold = atr_pct.rolling(50).quantile(0.7)\nhigh_vol = atr_pct\
+    \ > vol_threshold\nposition[high_vol] = position[high_vol] * 0.5\n\nreturn position.clip(-3.0,\
+    \ 3.0)\n```\n\n**BEST PRACTICES:**\n- Use VectorBT for standard indicators (faster)\n\
+    - Combine 2-3 indicators for confirmation\n- Scale position by conviction level\n\
+    - Reduce leverage in high volatility\n- Keep vectorized (no loops)\n\n**EVOLUTION\
+    \ ROADMAP:**\n\nGen 0: Simple SMA (baseline) \u2192 Sharpe 1.507, APR 61%\n\n\
+    Gen 1-5: Improve momentum & add RSI/MACD \u2192 Target Sharpe > 1.8, APR > 80%\n\
+    - Faster momentum indicators\n- RSI divergences\n- MACD histogram acceleration\n\
+    - Fix BTC underperformance\n\nGen 5-10: Breakout trading + volatility \u2192 Target\
+    \ Sharpe > 2.2, APR > 120%\n- BB breakouts with volume confirmation\n- ATR-based\
+    \ dynamic sizing\n- Leverage SOL's strong performance\n\nGen 10-20: Multi-timeframe\
+    \ + aggressive leverage \u2192 Target Sharpe > 2.5, APR > 200%\n- Trend confirmation\
+    \ across timeframes\n- Dynamic leverage scaling (0.5-3x based on conviction)\n\
+    - Asset-specific optimizations\n\nGen 20+: Advanced portfolio optimization \u2192\
+    \ Target Sharpe > 3.0, APR > 300%\n- Separate strategies per asset\n- Correlation-based\
+    \ position sizing\n- Funding rate arbitrage\n\n**EVALUATION METRICS:**\n\n- **Primary**:\
+    \ Sharpe Ratio (risk-adjusted returns) on full 3-month period\n- **Secondary**:\
+    \ APR (annualized % return)\n- **Target**: Sharpe > 2.0, APR > 100%\n\nCombined\
+    \ Score = Sharpe Ratio (calculated on entire period)\n\nThe full period contains\
+    \ diverse market states (bull Aug-Oct 9, crash Oct 10-25).\nStrategy must adapt\
+    \ to changing conditions naturally!\n\n**KEY CONSTRAINTS:**\n\n- Keep 40/40/20\
+    \ capital allocation (BTC/ETH/SOL)\n- Only evolve `calculate_simple_signals()`\
+    \ function\n- Use pandas vectorized operations\n- Position range: -3.0 to +3.0\n\
+    - Keep EVOLVE-BLOCK boundaries\n\n**REMEMBER:**\n\n- PRIMARY GOAL: 100-1000% APR\
+    \ with high Sharpe\n- Crashes: Protect with shorts, not primary focus\n- Leverage:\
+    \ Use it aggressively when conviction high\n- Simplicity: Start simple, add complexity\
+    \ gradually\n- Trend is friend: Ride winners, cut losers fast\n"
+  use_sgr: false
+  use_text_feedback: false
+job_config:
+  conda_env: null
+  eval_program_path: examples/btc_aggressive_3x/evaluate_portfolio.py
+  extra_cmd_args: {}
+  time: null
+results_directory: results/shinka_btc_portfolio_3x/2025.11.02102511_portfolio_3x
+timestamp: '2025-11-02T10:25:11.371303'

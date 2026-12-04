@@ -1,0 +1,6 @@
+okx_funding/
+cache/
+__pycache__/
+*.aux
+*.log
+.venv/
