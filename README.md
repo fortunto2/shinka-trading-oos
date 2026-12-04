@@ -1,5 +1,7 @@
 # Re-scoring an LLM-driven trading-strategy evolution a year later
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24819365.svg)](https://doi.org/10.5281/zenodo.24819365)
+
 Two [ShinkaEvolve](https://github.com/SakanaAI/ShinkaEvolve) runs from November 2025 evolved a
 3×-leveraged BTC/ETH/SOL perpetual-futures strategy on one three-month window of hourly OKX data.
 This repository re-scores **every generation**, unchanged, on the four three-month windows that

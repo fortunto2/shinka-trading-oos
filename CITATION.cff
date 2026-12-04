@@ -24,5 +24,6 @@ keywords:
   - algorithmic trading
 license: MIT
 repository-code: "https://github.com/fortunto2/shinka-trading-oos"
-version: "1.0.0"
+version: "1.0.1"
+doi: 10.5281/zenodo.24819365
 date-released: "2026-12-04"
